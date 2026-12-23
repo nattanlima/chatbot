@@ -162,6 +162,32 @@ console.log('\n[W10] Sem OPENAI_ADS_API_KEY nao chama a OpenAI (comportamento at
   check('apenas o Resend foi chamado', resendCalls.length === 1 && String(resendCalls[0].url).includes('api.resend.com'));
 }
 
+console.log('\n[W11] Cadastro de parceiro: e-mail proprio, sem conversao de anuncio');
+{
+  const PARCEIRO = { tipo: 'parceiro', nome: 'Paulo', whatsapp: '24988887777', email: 'paulo@agencia.com', empresa: 'Agência Norte',
+    perfil: 'Agência de tráfego pago', clientes: 'De 6 a 20', presenca: '@agencianorte', agenda: 'Parceiro: Agência de tráfego pago',
+    origem: 'https://chatbot.prismeapp.com.br/parceiros/' };
+  stubFetchOk();
+  const r = await worker.fetch(req('POST', PARCEIRO), { ...ENV, OPENAI_ADS_API_KEY: 'oai_test_key' });
+  const j = await r.json();
+  check('status 200', r.status === 200 && j.ok === true);
+  check('so o Resend foi chamado (nenhum evento para a OpenAI Ads)', resendCalls.length === 1 && String(resendCalls[0].url).includes('api.resend.com'));
+  const corpo = JSON.parse(resendCalls[0].opts.body);
+  check('assunto identifica parceiro, empresa e perfil', corpo.subject === 'Novo parceiro: Paulo (Agência Norte) • Agência de tráfego pago');
+  check('e-mail traz perfil, clientes e site', corpo.html.includes('Agência de tráfego pago') && corpo.html.includes('De 6 a 20') && corpo.html.includes('@agencianorte'));
+  check('e-mail nao traz as perguntas do agendamento', !corpo.html.includes('É decisor?'));
+  check('reply_to e o e-mail do parceiro', corpo.reply_to === 'paulo@agencia.com');
+  // honeypot continua valendo
+  stubFetchOk();
+  const r2 = await worker.fetch(req('POST', { ...PARCEIRO, website: 'http://spam' }), ENV);
+  check('honeypot preenchido nao envia', r2.status === 200 && resendCalls.length === 0);
+  // conteudo malicioso e escapado
+  stubFetchOk();
+  await worker.fetch(req('POST', { ...PARCEIRO, perfil: '<script>x</script>', presenca: '"><img src=x>' }), ENV);
+  const h = JSON.parse(resendCalls[0].opts.body).html;
+  check('campos do parceiro sao escapados no e-mail', !h.includes('<script>') && !h.includes('<img'));
+}
+
 console.log('\n========================================');
 console.log(`WORKER: ${pass} passou, ${fail} falhou`);
 console.log('========================================');

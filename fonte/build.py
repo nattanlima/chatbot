@@ -149,6 +149,29 @@ a, b = h.index(INI), h.index(FIM)
 js_pagina, eve = h[a + len(INI):b], ler('eve-character.js')
 h = h[:a] + '{{SCRIPTS}}' + h[b + len('</script>\n'):]
 
+# ================= Página de parceiros (parceiros/index.html) =================
+# Fonte: parceiros.src.html. O rodapé é o mesmo do site, com as âncoras apontando para a página principal.
+# O selo e o manual que ela oferece ficam em parceiros/kit/ e são gerados à parte por fonte/selo/gerar.py.
+KIT = RAIZ + '/parceiros/kit'
+def parceiros():
+    pg = ler('parceiros.src.html')
+    rod = re.search(r'<footer class="rp".*?</footer>', ler('rodape-agenda.src.html'), re.S).group(0)
+    rod = rod.replace('href="parceiros/#', 'href="@#').replace('href="parceiros/"', 'href="@#cadastro"')
+    rod = re.sub(r'href="#(?!topo")', 'href="{{SITE}}#', rod).replace('href="@#', 'href="#')
+    # nesta página o rodapé não divulga o serviço de tráfego pago da própria Prisme: quem lê é agência
+    rod, n = re.subn(r'\s*<a href="https://performance\.prismeapp\.com\.br/">[^<]*</a>', '', rod)
+    assert n == 1, 'rodapé: link de tráfego pago não encontrado'
+    css_rod = ler('rodape-agenda.src.css').split('/* ================= AGENDAMENTO')[0]
+    for marca, valor in (('{{RODAPE_CSS}}', css_rod), ('{{RODAPE}}', rod), ('{{IC_WA}}', ICON['wa'])):
+        assert marca in pg, marca
+        pg = pg.replace(marca, valor)
+    assert pg.count(INI) == 1 and pg.count(FIM) == 1, 'parceiros: marcos do script'
+    i, f = pg.index(INI), pg.index(FIM)
+    return pg[:i] + '{{SCRIPTS}}' + pg[f + len('</script>\n'):], pg[i + len(INI):f]
+
+# O visualizador de prévias recarrega a página a cada versão nova: este trecho devolve o que a pessoa já tinha digitado no cadastro.
+HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>"""
+
 def fecha(texto):
     assert '{{' not in texto, 'marcador sobrando: ' + texto[texto.index('{{'):][:40]
     assert chr(0x2014) not in texto, 'travessão no texto'
@@ -167,6 +190,22 @@ if UNICO:
     os.makedirs(UNICO, exist_ok=True)
     open(UNICO + '/index.html', 'w', encoding='utf-8').write(h)
     print('prévia:', UNICO + '/index.html', len(h) // 1024, 'KB')
+    pg, js_pg = parceiros()
+    sub_pg = {m: v for m, v in sub.items() if m in ('{{LOGO}}', '{{FONT_DISPLAY}}', '{{FONT_BODY}}')}
+    sub_pg.update({'{{SITE}}': 'https://chatbot.prismeapp.com.br/', '{{KIT}}': '#', '{{PREVIA}}': ' data-previa',
+                   '{{SELO_CLARO}}': uri('image/svg+xml', KIT + '/selo-partner-prisme-claro.svg'),
+                   '{{SELO_ESCURO}}': uri('image/svg+xml', KIT + '/selo-partner-prisme-escuro.svg'),
+                   '{{HEAD}}': '<title>Prisme · prévia da página de parceiros</title>\n'
+                               '<meta name="claude:search" content="Prévia da página do programa de parceiros do Prisme Chatbot, para agências, consultorias e empresas de software. Mostra como funciona a indicação, as duas faixas de ganho com um simulador, os diferenciais, o selo Partner Prisme com o manual da marca e o formulário de cadastro. Página clara, em português.">\n'
+                               '<meta name="robots" content="noindex">\n<meta name="theme-color" content="#eaf3ff">'})
+    js_pg = eve.replace('</script', '<\\/script') + '\n</script>\n<script>\n' + js_pg
+    for k, v in sub_pg.items():
+        pg, js_pg = pg.replace(k, v), js_pg.replace(k, v)
+    pg = pg.replace('<!--PREVIA-->', '').replace('<!--/PREVIA-->', '')
+    pg = fecha(pg.replace('{{SCRIPTS}}', '<script>\n' + js_pg + '</script>\n')).replace('</body>', HOT + '\n</body>')
+    os.makedirs(UNICO + '/parceiros', exist_ok=True)
+    open(UNICO + '/parceiros/index.html', 'w', encoding='utf-8').write(pg)
+    print('prévia:', UNICO + '/parceiros/index.html', len(pg) // 1024, 'KB')
 else:
     # produção: HTML enxuto + arquivos em assets/ (com ?v= do conteúdo, para o cache nunca servir versão velha)
     A = RAIZ + '/assets'
@@ -210,4 +249,24 @@ else:
     h = fecha(h)
     open(RAIZ + '/index.html', 'w', encoding='utf-8').write(h)
     print('produção: index.html %d KB, site.js %d KB, imagens.css %d KB' % (len(h.encode()) // 1024, len(js.encode()) // 1024, len(css_img.encode()) // 1024))
+    # página de parceiros: o que só serve à prévia (avisos e blocos ainda não confirmados) sai aqui
+    pg, js_pg = parceiros()
+    pg = re.sub(r'<!--PREVIA-->.*?<!--/PREVIA-->', '', pg, flags=re.S)
+    for arq in ('selo-partner-prisme-claro', 'selo-partner-prisme-escuro'):
+        for ext in ('svg', 'png', 'jpg'):
+            assert os.path.exists('%s/%s.%s' % (KIT, arq, ext)), 'falta o selo: rode python3 fonte/selo/gerar.py'
+    assert os.path.exists(KIT + '/kit-partner-prisme.zip') and os.path.exists(KIT + '/manual-do-selo-partner-prisme.pdf'), 'falta o kit: rode python3 fonte/selo/gerar.py'
+    sub_pg = {'{{LOGO}}': '../' + sub['{{LOGO}}'], '{{FONT_DISPLAY}}': '../' + sub['{{FONT_DISPLAY}}'], '{{FONT_BODY}}': '../' + sub['{{FONT_BODY}}'],
+              '{{SITE}}': '../', '{{KIT}}': 'kit/', '{{PREVIA}}': '',
+              '{{SELO_CLARO}}': 'kit/selo-partner-prisme-claro.svg', '{{SELO_ESCURO}}': 'kit/selo-partner-prisme-escuro.svg'}
+    js_pg = eve + '\n' + js_pg
+    for k, v in sub_pg.items():
+        pg, js_pg = pg.replace(k, v), js_pg.replace(k, v)
+    js_pg = fecha('/* GERADO por fonte/build.py a partir de fonte/parceiros.src.html. Edite a fonte e rode o build. */\n' + js_pg)
+    open(A + '/parceiros.js', 'w', encoding='utf-8').write(js_pg)
+    pg = pg.replace('{{HEAD}}', ler('cabecalho-parceiros.html'))
+    pg = fecha(pg.replace('{{SCRIPTS}}', '<script>\n' + ler('rastreamento.js') + '</script>\n<script src="../assets/parceiros.js?v=' + marca(js_pg.encode()) + '" defer></script>\n'))
+    os.makedirs(RAIZ + '/parceiros', exist_ok=True)
+    open(RAIZ + '/parceiros/index.html', 'w', encoding='utf-8').write(pg)
+    print('produção: parceiros/index.html %d KB, parceiros.js %d KB' % (len(pg.encode()) // 1024, len(js_pg.encode()) // 1024))
 print(NFOTOS, 'fotos,', pessoa, 'pessoas,', len(B), 'balões,', sum(1 for b in B if b[7] is not None), 'no celular')

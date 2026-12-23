@@ -9,6 +9,7 @@ on:
     paths:
       - 'fonte/**'
       - 'index.html'
+      - 'parceiros/**'
       - 'assets/**'
       - 'test/**'
       - 'worker/**'
@@ -45,8 +46,8 @@ jobs:
       - name: Avisa se o pull request esqueceu de rodar o build
         if: github.event_name == 'pull_request'
         run: |
-          if ! git diff --quiet -- index.html assets/; then
-            echo "::warning::index.html ou assets/ estão diferentes do que fonte/build.py gera. Na main isso é corrigido sozinho."
+          if ! git diff --quiet -- index.html parceiros/index.html assets/; then
+            echo "::warning::index.html, parceiros/index.html ou assets/ estão diferentes do que fonte/build.py gera. Na main isso é corrigido sozinho."
           fi
 
       - name: Commita a página gerada se mudou
@@ -54,13 +55,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- index.html assets/; then
+          if git diff --quiet -- index.html parceiros/index.html assets/; then
             echo "página já está em dia"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets/site.js assets/imagens.css assets/img assets/fonts
+          git add index.html parceiros/index.html assets/site.js assets/parceiros.js assets/imagens.css assets/img assets/fonts
           git commit -m "chore: regera a página (fonte/build.py)"
           git push
           # commit feito pelo token do Actions nem sempre dispara o Pages: pede o build explicitamente

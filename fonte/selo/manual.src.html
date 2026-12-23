@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Selo Partner Prisme: manual de uso</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-stretch:75% 100%;src:url("{{FONT_DISPLAY}}") format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;src:url("{{FONT_BODY}}") format("woff2")}
+@page{size:297mm 210mm;margin:0}
+:root{--ink:#151716;--mist:#f1f3f2;--sage:#e9ede9;--green:#16c172;--deep:#0e8a52;--suave:rgba(21,23,22,.66);--linha:rgba(21,23,22,.14);--nao:#c2410c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);font-size:11.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{position:relative;width:297mm;height:210mm;padding:19mm 21mm 21mm;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.pg:last-child{page-break-after:auto;break-after:auto}
+h1,h2{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:620;font-stretch:90%;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:54pt;max-width:13ch}
+h2{font-size:30pt}
+h3{margin:0 0 2mm;font-size:12.5pt;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.sub{margin-top:5mm;max-width:62ch;font-size:13pt;color:var(--suave)}
+.pe{position:absolute;left:21mm;right:21mm;bottom:10mm;display:flex;justify-content:space-between;font-size:9pt;color:rgba(21,23,22,.55)}
+.pe b{font-weight:600;color:var(--ink)}
+.meio{flex:1;display:grid;align-items:center}
+img{display:block}
+
+/* capa */
+.capa{background:linear-gradient(180deg,#eaf3ff 0%,#fff 46%,#fdf4e6 100%)}
+.capa .meio{grid-template-columns:1.05fr .95fr;gap:14mm}
+.capa .marca{display:flex;align-items:center;gap:3mm;font-weight:700;font-size:14pt;letter-spacing:-.02em}
+.capa .marca img{width:9mm;height:9mm}
+.capa .selo{width:100%;filter:drop-shadow(0 6mm 12mm rgba(21,23,22,.12))}
+
+/* versões */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:9mm}
+.palco{display:grid;place-items:center;height:56mm;border-radius:6mm}
+.palco img{width:78mm}
+.palco.c{background:var(--mist)}
+.palco.e{background:#26302b}
+.duas p{margin-top:3mm;color:var(--suave)}
+.arqs{margin-top:8mm;display:grid;grid-template-columns:repeat(3,1fr);gap:0 8mm}
+.arqs>div{padding-top:3.5mm;border-top:1.2pt solid var(--ink)}
+.arqs p{color:var(--suave);font-size:10.5pt}
+.arqs code{display:block;margin-top:2mm;font-family:"DM Sans",sans-serif;font-size:9.5pt;font-weight:600;color:var(--deep)}
+
+/* respiro */
+.resp{display:grid;grid-template-columns:1.15fr .85fr;gap:12mm;margin-top:9mm;align-items:center;flex:1}
+.zona{position:relative;display:grid;place-items:center;height:96mm;border-radius:6mm;background:var(--mist)}
+.zona .area{position:relative;padding:13.75mm;border:1.2pt dashed var(--deep);border-radius:3mm}
+.zona .area img{width:104.5mm}
+.zona .x{position:absolute;font-size:10pt;font-weight:700;color:var(--deep)}
+.zona .x.t{top:4mm;left:50%;transform:translateX(-50%)}
+.zona .x.l{left:5mm;top:50%;transform:translateY(-50%)}
+.lista{display:grid;gap:0}
+.lista>div{padding:4.5mm 0;border-top:1pt solid var(--linha)}
+.lista>div:last-child{border-bottom:1pt solid var(--linha)}
+.lista p{color:var(--suave);font-size:11pt}
+.lista b.n{font-family:"Bricolage Grotesque",sans-serif;font-weight:620;font-stretch:90%;font-size:22pt;letter-spacing:-.03em;color:var(--deep);line-height:1.1;display:block}
+
+/* pode e não pode */
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7mm 6mm;margin-top:9mm}
+.caso .palco{height:40mm;border-radius:4mm;background:var(--mist);overflow:hidden}
+.caso .palco img{width:42mm}
+.caso p{margin-top:2.5mm;font-size:10.5pt;color:var(--suave)}
+.caso b{display:flex;align-items:center;gap:1.8mm;font-weight:700;color:var(--ink)}
+.caso b i{flex:none;display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;font-style:normal;font-size:9pt;color:#fff;background:var(--deep)}
+.caso.nao b i{background:var(--nao)}
+.caso.nao .palco{box-shadow:inset 0 0 0 1pt rgba(194,65,12,.35)}
+.t-estica img{transform:scaleX(1.32) scaleY(.82)}
+.t-gira img{transform:rotate(-12deg)}
+.t-cor img{filter:hue-rotate(150deg) saturate(1.6)}
+.t-foto{background:repeating-linear-gradient(45deg,#f4b860 0 5mm,#e2574c 5mm 10mm,#4a7bd0 10mm 15mm,#3fb27f 15mm 20mm)!important}
+.t-foto img{opacity:.92}
+.t-efeito img{filter:drop-shadow(2mm 2mm 0 #e2574c) drop-shadow(-1.2mm -1.2mm 0 #4a7bd0)}
+.t-pequeno img{width:11mm!important}
+.t-corta{position:relative}
+.t-corta{justify-items:end!important}
+.t-corta img{width:62mm!important;margin-right:-24mm}
+.t-claro{background:#fff!important}
+.t-escuro{background:#26302b!important}
+
+/* onde usar */
+.onde{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10mm;margin-top:9mm}
+.onde ul{margin:3mm 0 0;padding:0;list-style:none}
+.onde li{padding:3.2mm 0;border-top:1pt solid var(--linha);color:var(--suave);font-size:11.5pt}
+.onde li b{color:var(--ink);font-weight:600}
+.cores{display:flex;gap:4mm;margin-top:4mm}
+.cores div{flex:1}
+.cores i{display:block;height:13mm;border-radius:3mm;box-shadow:inset 0 0 0 1pt var(--linha)}
+.cores span{display:block;margin-top:1.6mm;font-size:9.5pt;color:var(--suave)}
+.cores b{display:block;font-size:10pt}
+.aviso{margin-top:12mm;padding:5mm 6mm;border-radius:4mm;background:var(--sage);font-size:11pt}
+</style>
+</head>
+<body>
+
+<section class="pg capa">
+  <div class="marca"><img src="{{LOGO}}" alt="">Prisme</div>
+  <div class="meio">
+    <div>
+      <h1>Selo Partner Prisme</h1>
+      <p class="sub">Manual de uso para parceiros: como aplicar o selo no seu site, nas suas propostas e nas suas redes.</p>
+    </div>
+    <img class="selo" src="{{SELO_CLARO}}" alt="Selo Partner Prisme, versão clara">
+  </div>
+  <div class="pe"><span><b>Programa de parceiros Prisme</b></span><span>Versão 1.0, dezembro de 2026</span></div>
+</section>
+
+<section class="pg">
+  <h2>Um selo, duas versões</h2>
+  <p class="sub">O selo mostra que a sua empresa é parceira da Prisme e indica a plataforma de atendimento para os clientes dela. Escolha a versão pelo fundo onde ele vai ficar.</p>
+  <div class="duas">
+    <div><div class="palco c"><img src="{{SELO_CLARO}}" alt=""></div><h3 style="margin-top:4mm">Versão clara</h3><p>Para fundos claros: site branco, proposta em PDF, assinatura de e-mail.</p></div>
+    <div><div class="palco e"><img src="{{SELO_ESCURO}}" alt=""></div><h3 style="margin-top:4mm">Versão escura</h3><p>Para fundos escuros ou coloridos: rodapé escuro, capa de apresentação, arte para rede social.</p></div>
+  </div>
+  <div class="arqs">
+    <div><h3>PNG</h3><p>Fundo transparente e cantos arredondados. É o arquivo para site e apresentação.</p><code>selo-partner-prisme-claro.png<br>selo-partner-prisme-escuro.png</code></div>
+    <div><h3>JPEG</h3><p>Fundo chapado, para sistemas que não aceitam PNG. Já vem com o respiro em volta.</p><code>selo-partner-prisme-claro.jpg<br>selo-partner-prisme-escuro.jpg</code></div>
+    <div><h3>SVG</h3><p>Vetor, não perde qualidade em nenhum tamanho. Use em impressão e peças grandes.</p><code>selo-partner-prisme-claro.svg<br>selo-partner-prisme-escuro.svg</code></div>
+  </div>
+  <div class="pe"><span><b>Selo Partner Prisme</b>, manual de uso</span><span>2</span></div>
+</section>
+
+<section class="pg">
+  <h2>Respiro e tamanho mínimo</h2>
+  <p class="sub">O selo precisa de espaço para ser lido. Deixe uma margem livre em volta e não use menor que o mínimo.</p>
+  <div class="resp">
+    <div class="zona">
+      <span class="x t">x</span><span class="x l">x</span>
+      <div class="area"><img src="{{SELO_CLARO}}" alt=""></div>
+    </div>
+    <div class="lista">
+      <div><b class="n">x</b><h3>Margem livre</h3><p>Em volta do selo, deixe livre pelo menos um quarto da altura dele. Nenhum texto, logo ou borda entra nessa área.</p></div>
+      <div><b class="n">120 px</b><h3>Mínimo na tela</h3><p>De largura. Abaixo disso a palavra Partner deixa de ser lida.</p></div>
+      <div><b class="n">30 mm</b><h3>Mínimo impresso</h3><p>De largura, em cartão, folder ou proposta impressa.</p></div>
+    </div>
+  </div>
+  <div class="pe"><span><b>Selo Partner Prisme</b>, manual de uso</span><span>3</span></div>
+</section>
+
+<section class="pg">
+  <h2>Pode e não pode</h2>
+  <p class="sub">Use sempre os arquivos originais do kit, sem redesenhar. Os exemplos abaixo mostram os erros mais comuns.</p>
+  <div class="grade">
+    <div class="caso"><div class="palco t-claro" style="box-shadow:inset 0 0 0 1pt var(--linha)"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✓</i>Versão clara em fundo claro</b></p></div>
+    <div class="caso"><div class="palco t-escuro"><img src="{{SELO_ESCURO}}" alt=""></div><p><b><i>✓</i>Versão escura em fundo escuro</b></p></div>
+    <div class="caso nao"><div class="palco t-estica"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✕</i>Não esticar nem achatar</b></p></div>
+    <div class="caso nao"><div class="palco t-gira"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✕</i>Não girar</b></p></div>
+    <div class="caso nao"><div class="palco t-cor"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✕</i>Não trocar as cores</b></p></div>
+    <div class="caso nao"><div class="palco t-foto"><img src="{{SELO_PNG_CLARO}}" alt=""></div><p><b><i>✕</i>Não aplicar sobre fundo poluído</b></p></div>
+    <div class="caso nao"><div class="palco t-efeito"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✕</i>Não aplicar sombra, contorno ou efeito</b></p></div>
+    <div class="caso nao"><div class="palco t-corta"><img src="{{SELO_CLARO}}" alt=""></div><p><b><i>✕</i>Não cortar nem usar só uma parte</b></p></div>
+  </div>
+  <div class="pe"><span><b>Selo Partner Prisme</b>, manual de uso</span><span>4</span></div>
+</section>
+
+<section class="pg">
+  <h2>Onde usar e como falar da parceria</h2>
+  <div class="onde">
+    <div>
+      <h3>Onde o selo entra</h3>
+      <ul>
+        <li><b>Site:</b> rodapé, página de serviços ou de parceiros</li>
+        <li><b>Propostas</b> e apresentações comerciais</li>
+        <li><b>Assinatura de e-mail</b></li>
+        <li><b>Redes sociais:</b> destaque, post ou bio</li>
+        <li>No site, o selo pode levar para <b>chatbot.prismeapp.com.br</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Como dizer</h3>
+      <ul>
+        <li><b>Pode:</b> "Somos parceiros da Prisme"</li>
+        <li><b>Pode:</b> "Indicamos a Prisme para o atendimento no WhatsApp"</li>
+        <li><b>Não pode:</b> se apresentar como a Prisme ou como representante da Meta</li>
+        <li><b>Não pode:</b> prometer preço, prazo ou resultado em nome da Prisme</li>
+        <li>O selo vale enquanto a parceria estiver ativa</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Cores e letra</h3>
+      <div class="cores">
+        <div><i style="background:#16C172"></i><b>Verde Prisme</b><span>#16C172</span></div>
+        <div><i style="background:#151716"></i><b>Tinta</b><span>#151716</span></div>
+        <div><i style="background:#fff"></i><b>Branco</b><span>#FFFFFF</span></div>
+      </div>
+      <ul style="margin-top:5mm">
+        <li><b>Letra do selo:</b> DM Sans. O texto já vem em contorno nos arquivos, então você não precisa instalar a fonte.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="aviso"><b>Sobre os selos da Meta.</b> O selo Partner Prisme fala da sua parceria com a Prisme. Ele não autoriza o uso dos selos da Meta que aparecem no site da Prisme: esses são da Prisme como provedora de tecnologia. Dúvida sobre uma aplicação? Mande a arte para o time da Prisme antes de publicar.</p>
+  <div class="pe"><span><b>Selo Partner Prisme</b>, manual de uso</span><span>chatbot.prismeapp.com.br/parceiros</span></div>
+</section>
+
+</body>
+</html>

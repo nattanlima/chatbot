@@ -47,6 +47,15 @@ Pagamento mensal pré-pago, sem fidelidade.
 - Preciso trocar de número ou perder o aplicativo? Não. Com a coexistência o número continua no celular e passa a funcionar também na plataforma.
 - Tem fidelidade? Não. O plano pode ser cancelado quando o cliente quiser.
 
+## Programa de parceiros
+
+Para agências, consultorias e empresas de software que indicam a plataforma: https://chatbot.prismeapp.com.br/parceiros/
+
+- O parceiro apresenta o cliente. A demonstração, a implantação e o suporte são feitos pela Prisme.
+- Ganho de até R$ 500 por cliente indicado que contrata, pago uma vez.
+- A partir de 6 clientes ativos, o parceiro recebe também de R$ 50 a R$ 100 por mês por cliente ativo, enquanto o cliente continuar na base.
+- A página oferece o selo Partner Prisme e o manual de uso da marca para download.
+
 ## Contato
 
 - Agendar demonstração: botão "Agendar Demonstração" em https://chatbot.prismeapp.com.br/

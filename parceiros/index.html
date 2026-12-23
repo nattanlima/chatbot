@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de parceiros Prisme | Indique e ganhe por cliente</title>
+<meta name="description" content="Para agências, consultorias e empresas de software: indique o Prisme Chatbot, ganhe até R$ 500 por cliente e, a partir de 6 clientes ativos, uma recorrência mensal. A Prisme implanta e atende.">
+<link rel="canonical" href="https://chatbot.prismeapp.com.br/parceiros/">
+<meta name="theme-color" content="#eaf3ff">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Lima Consultoria">
+<!-- Mesmo Worker de leads do site (ver worker/README.md). O cadastro de parceiro vai com tipo "parceiro". Vazio = não envia. -->
+<meta name="lead-endpoint" content="https://lead.prismesales.com.br">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Prisme.chatbot">
+<meta property="og:url" content="https://chatbot.prismeapp.com.br/parceiros/">
+<meta property="og:title" content="Programa de parceiros Prisme | Você indica, a Prisme implanta, você recebe">
+<meta property="og:description" content="Até R$ 500 por cliente indicado e recorrência a partir de 6 clientes ativos. Selo Partner Prisme e manual da marca para baixar.">
+<meta property="og:image" content="https://chatbot.prismeapp.com.br/og-image-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Programa de parceiros Prisme">
+<meta name="twitter:description" content="Até R$ 500 por cliente indicado e recorrência a partir de 6 clientes ativos.">
+<meta name="twitter:image" content="https://chatbot.prismeapp.com.br/og-image-v2.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=2">
+<link rel="shortcut icon" href="../favicon.ico?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Esta página não carrega o pixel de anúncios: cadastro de parceiro não é conversão de campanha. -->
+
+<style>
+/* Página de parceiros. Mesmos tokens, fontes e botões da página principal (fonte/pagina.src.html). */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url("../assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --hx-ink:#151716; --hx-paper:#fff; --hx-mist:#f1f3f2; --hx-sage:#e9ede9;
+  --hx-green:#16c172; --hx-green-deep:#0e8a52;
+  --hx-eve-a:#49cdf3; --hx-eve-b:#1766d8;
+  --hx-sky-a:#eaf3ff; --hx-sky-b:#fdf4e6;
+  --hx-ia:linear-gradient(115deg,#1766d8 0%,#22b3e0 50%,#16c172 100%);
+  --hx-ia-ink:linear-gradient(100deg,#1759c4 0%,#0b86a6 55%,#0e8a52 100%);
+  --hx-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --hx-body:"DM Sans",system-ui,sans-serif;
+  --pp-suave:rgba(21,23,22,.68); --pp-linha:rgba(21,23,22,.14);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hx-paper);color:var(--hx-ink);font-family:var(--hx-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--hx-eve-b);outline-offset:3px;border-radius:8px}
+[id]{scroll-margin-top:92px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* contorno em degradê azul e verde: o traço da marca nesta página */
+.pp-traco{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box}
+
+/* botões (iguais aos da página principal) */
+.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:10px;background:var(--hx-ink);color:#fff;
+  font-weight:600;font-size:15px;line-height:1;padding:15px 26px;white-space:nowrap;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s}
+.hx-btn:hover{background:#2a2d2b}
+.hx-btn:active{transform:scale(.97)}
+.hx-btn svg{width:18px;height:18px;flex:none}
+.hx-btn--light{background:#fff;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(21,23,22,.12)}
+.hx-btn--light:hover{background:var(--hx-mist)}
+.hx-btn--sm{min-height:44px;padding:11px 20px;font-size:14px}
+
+/* topo: cápsula fixa */
+.pp-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:center;padding:12px 12px 0;pointer-events:none}
+.pp-cap{pointer-events:auto;display:flex;align-items:center;gap:20px;height:56px;width:100%;max-width:960px;padding:0 8px 0 16px;border-radius:16px;
+  border:1px solid rgba(21,23,22,.06);background:rgba(255,255,255,.78);box-shadow:0 8px 30px rgba(21,23,22,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pp-logo{display:flex;align-items:center;gap:8px;flex:none;min-height:44px}
+.pp-logo img{width:30px;height:30px;display:block}
+.pp-logo span{display:flex;align-items:center;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.pp-logo em{font-style:normal;margin-left:7px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0}
+.pp-links{flex:1;display:none;justify-content:center;gap:22px}
+.pp-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:rgba(21,23,22,.62);white-space:nowrap;transition:color .15s}
+.pp-links a:hover{color:var(--hx-ink)}
+.pp-navcta{margin-left:auto}
+@media (min-width:900px){.pp-links{display:flex}.pp-navcta{margin-left:0}}
+@media (max-width:380px){.pp-logo em{display:none}}
+
+/* seções */
+.pp-sec{padding:clamp(64px,10svh,120px) clamp(20px,5vw,72px)}
+.pp-in{max-width:1180px;margin:0 auto}
+.pp-sec h2{margin:0;max-width:20ch;font-family:var(--hx-display);font-weight:620;font-stretch:90%;line-height:1.04;letter-spacing:-.03em;font-size:clamp(30px,4.4vw,56px);text-wrap:balance}
+.pp-sub{margin:18px 0 0;max-width:58ch;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--pp-suave)}
+.pp-sec h3{margin:0;font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.pp-sec--salvia{background:var(--hx-sage)}
+.pp-sec--ceu{background:linear-gradient(180deg,#fff 0%,var(--hx-sky-a) 100%)}
+.pp-centro h2,.pp-centro .pp-sub{margin-left:auto;margin-right:auto;text-align:center}
+.pp-so-previa{display:inline-block;margin:14px 0 0;padding:6px 12px;border-radius:10px;background:#fff3d6;color:#7a5a12;font-size:13.5px;font-weight:600;line-height:1.35}
+</style>
+</head>
+<body>
+
+<header class="pp-nav">
+  <nav class="pp-cap" aria-label="Navegação da página de parceiros">
+    <a class="pp-logo" href="../" aria-label="Prisme Chatbot, ir para o site">
+      <img src="../assets/img/logo-simbolo.svg" alt="" width="30" height="30">
+      <span>Prisme<em class="pp-traco">Parceiros</em></span>
+    </a>
+    <div class="pp-links">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#ganhos">Ganhos</a>
+      <a href="#por-que">Diferenciais</a>
+      <a href="#selo">Selo</a>
+      <a href="#duvidas">Dúvidas</a>
+    </div>
+    <a class="hx-btn hx-btn--sm pp-navcta" href="#cadastro">Quero ser parceiro</a>
+  </nav>
+</header>
+
+<main>
+
+<style>
+.pp-hero{position:relative;padding:clamp(112px,17svh,168px) clamp(20px,5vw,72px) clamp(56px,9svh,104px);background:linear-gradient(180deg,var(--hx-sky-a) 0%,#f6fafe 46%,var(--hx-sky-b) 100%);overflow:clip}
+.pp-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(21,23,22,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,22,.035) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,transparent 78%);pointer-events:none}
+.pp-hero-g{position:relative;display:grid;gap:clamp(36px,6vw,72px);align-items:center}
+.pp-hero h1{margin:0;font-family:var(--hx-display);font-weight:620;font-stretch:90%;line-height:1.02;letter-spacing:-.03em;font-size:clamp(38px,5.6vw,72px);text-wrap:balance}
+.pp-hero h1 span{display:block}
+.pp-grad{color:#0b86a6}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.pp-grad{background:var(--hx-ia);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}}
+.pp-lead{margin:22px 0 0;max-width:46ch;font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--pp-suave)}
+.pp-lead b{color:var(--hx-ink);font-weight:600}
+.pp-ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.pp-mini{margin:18px 0 0;font-size:14.5px;color:rgba(21,23,22,.6)}
+.pp-palco{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.2vw,24px)}
+.pp-palco-selo{display:block;width:min(100%,470px);filter:drop-shadow(0 22px 40px rgba(23,102,216,.16))}
+.pp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pp-chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(21,23,22,.08);font-size:14px;font-weight:500;white-space:nowrap}
+.pp-chips i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e3f6ec;color:var(--hx-green-deep)}
+.pp-chips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp-fala{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%}
+.pp-balao{position:relative;margin:0 0 clamp(34px,5vw,58px);padding:14px 18px;max-width:25ch;border-radius:22px 22px 6px 22px;background:#fff;box-shadow:0 10px 30px rgba(21,23,22,.1);font-size:clamp(15px,1.25vw,17px);font-weight:500;line-height:1.35}
+.pp-eve{flex:none;display:block;width:clamp(104px,13vw,160px);aspect-ratio:1}
+@media (min-width:900px){.pp-hero-g{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+</style>
+<section class="pp-hero" id="topo">
+  <div class="pp-in pp-hero-g">
+    <div>
+      <h1><span>Você indica.</span><span>A Prisme implanta.</span><span class="pp-grad">Você recebe.</span></h1>
+      <p class="pp-lead">Programa de parceiros para agências, consultorias e empresas de software. Ganhe <b>até R$ 500 por cliente indicado</b> e, a partir de 6 clientes ativos, <b>de R$ 50 a R$ 100 por mês</b> por cliente.</p>
+      <div class="pp-ctas">
+        <a class="hx-btn" href="#cadastro">Quero ser parceiro</a>
+        <a class="hx-btn hx-btn--light" href="#ganhos">Simular meus ganhos</a>
+      </div>
+      <p class="pp-mini">Você não revende licença, não implanta e não dá suporte.</p>
+    </div>
+    <div class="pp-palco" aria-hidden="true">
+      <img class="pp-palco-selo" src="kit/selo-partner-prisme-claro.svg" alt="" width="285" height="120">
+      <ul class="pp-chips">
+        <li><i><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></i>No ar em até 7 dias</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Grupo com o cliente</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Relatório a cada 15 dias</li>
+      </ul>
+      <div class="pp-fala">
+        <p class="pp-balao">Você traz o cliente. Eu e o time cuidamos do resto.</p>
+        <span class="pp-eve" id="ppEveTopo"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pp-quem{margin-top:clamp(32px,5svh,56px);display:grid;gap:14px}
+.pp-quem article{padding:24px 22px 26px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(21,23,22,.1)}
+.pp-quem i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:18px;border-radius:14px;color:var(--hx-eve-b)}
+.pp-quem svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pp-quem p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--pp-suave)}
+@media (min-width:620px){.pp-quem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.pp-quem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="pp-sec" id="para-quem">
+  <div class="pp-in">
+    <h2>Para quem já cuida do cliente.</h2>
+    <p class="pp-sub">Se você atende empresas que vendem pelo WhatsApp, a indicação é natural: o seu trabalho rende mais quando o atendimento funciona.</p>
+    <div class="pp-quem">
+      <article>
+        <i class="pp-traco"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></i>
+        <h3>Agências de tráfego pago</h3>
+        <p>O lead que a sua campanha gera chega em um atendimento organizado, e cada conversa fecha com motivo e valor da venda.</p>
+      </article>
+      <article>
+        <i class="pp-traco"><svg viewBox="0 0 24 24"><path d="M19 14c1.500-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .500-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7z"/></svg></i>
+        <h3>Social media e marketing</h3>
+        <p>O conteúdo vira conversa, e a conversa tem resposta em WhatsApp, Instagram e Messenger no mesmo painel.</p>
+      </article>
+      <article>
+        <i class="pp-traco"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/></svg></i>
+        <h3>Consultorias</h3>
+        <p>Você desenha o processo comercial. A plataforma, a implantação e os números para acompanhar vêm prontos.</p>
+      </article>
+      <article>
+        <i class="pp-traco"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5l-3 14"/></svg></i>
+        <h3>Empresas de software</h3>
+        <p>O seu sistema conversa com o atendimento do cliente por API pública, webhooks e iframe.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.pp-passos{list-style:none;margin:clamp(36px,6svh,64px) 0 0;padding:0;display:grid;gap:28px clamp(24px,3vw,44px)}
+.pp-passos li{padding-top:18px;border-top:1.5px solid var(--hx-ink)}
+.pp-pt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.pp-pt em{font-style:normal;display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:600;color:rgba(21,23,22,.7)}
+.pp-pt em[data-q="prisme"]{background:var(--hx-ink);color:#fff}
+.pp-passos b{display:block;font-family:var(--hx-display);font-weight:620;font-stretch:90%;font-size:clamp(34px,3.4vw,48px);line-height:1;letter-spacing:-.03em;color:var(--hx-green-deep)}
+.pp-passos p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--pp-suave)}
+.pp-contra{margin:clamp(32px,5svh,52px) 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pp-contra span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:#fff;font-size:15px;font-weight:500}
+.pp-contra svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--hx-green-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:620px){.pp-passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.pp-passos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="pp-sec pp-sec--salvia" id="como-funciona">
+  <div class="pp-in">
+    <h2>Indicar leva dois minutos. O resto é com a gente.</h2>
+    <p class="pp-sub">Você apresenta o cliente. A demonstração, o contrato, a implantação e o suporte ficam com o time da Prisme.</p>
+    <ol class="pp-passos">
+      <li><div class="pp-pt"><b>1</b><em>Você</em></div><h3>Cadastre a sua empresa</h3><p>Preencha o formulário. O time da Prisme te chama no WhatsApp e passa o combinado por escrito.</p></li>
+      <li><div class="pp-pt"><b>2</b><em>Você</em></div><h3>Registre a indicação</h3><p>Mande o contato do cliente antes da primeira conversa dele com a Prisme. Assim a indicação fica no seu nome.</p></li>
+      <li><div class="pp-pt"><b>3</b><em data-q="prisme">Prisme</em></div><h3>A Prisme apresenta e implanta</h3><p>Em até 7 dias: grupo no WhatsApp com o cliente, canais, filas, usuários e fluxos configurados e equipe treinada.</p></li>
+      <li><div class="pp-pt"><b>4</b><em data-q="prisme">Prisme paga</em></div><h3>Você recebe</h3><p>Um valor a cada cliente que fecha e, a partir de 6 clientes ativos, um valor todo mês.</p></li>
+    </ol>
+    <p class="pp-contra">
+      <span><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Sem revender licença</span>
+      <span><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Sem cobrar o cliente em seu nome</span>
+      <span><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Sem virar suporte de ferramenta</span>
+    </p>
+  </div>
+</section>
+
+<style>
+.pp-faixas{margin-top:clamp(32px,5svh,56px);display:grid;gap:18px;align-items:stretch}
+.pp-faixa{position:relative;display:flex;flex-direction:column;padding:30px clamp(20px,2.6vw,30px) 28px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(21,23,22,.1)}
+.pp-faixa.dest{box-shadow:0 22px 50px rgba(23,102,216,.12);border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box}
+.pp-faixa .tag{position:absolute;top:-13px;left:26px;padding:5px 12px;border-radius:999px;background:var(--hx-ink);color:#fff;font-size:12.5px;font-weight:600}
+.pp-faixa>p{margin:6px 0 0;font-size:15px;color:var(--pp-suave)}
+.pp-valor{margin-top:22px;font-family:var(--hx-display);font-weight:620;font-stretch:90%;letter-spacing:-.03em;font-size:clamp(34px,4.2vw,50px);line-height:1;white-space:nowrap}
+.pp-valor small{display:block;margin-top:9px;font-family:var(--hx-body);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.35;color:rgba(21,23,22,.62);white-space:normal}
+.pp-faixa ul{flex:1;list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid rgba(21,23,22,.12)}
+.pp-faixa li{position:relative;padding-left:24px;margin-top:10px;font-size:15px;line-height:1.4}
+.pp-faixa li:first-child{margin-top:0}
+.pp-faixa li::before{content:"";position:absolute;left:2px;top:.36em;width:11px;height:6px;border-left:2px solid var(--hx-green-deep);border-bottom:2px solid var(--hx-green-deep);transform:rotate(-45deg)}
+.pp-planos{margin-top:18px;padding:22px clamp(18px,2.4vw,28px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(21,23,22,.1)}
+.pp-planos table{width:100%;border-collapse:collapse;font-size:15px}
+.pp-planos caption{caption-side:top;text-align:left;margin-bottom:10px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pp-planos th,.pp-planos td{padding:11px 8px 11px 0;text-align:left;border-top:1px solid rgba(21,23,22,.1)}
+.pp-planos thead th{border-top:0;padding-top:0;font-size:13.5px;font-weight:500;color:rgba(21,23,22,.6)}
+.pp-planos tbody th{font-weight:600}
+.pp-planos td{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:820px){.pp-faixas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pp-sim{margin-top:18px;display:grid;gap:0;border-radius:22px;background:#fff;box-shadow:0 22px 50px rgba(21,23,22,.08),inset 0 0 0 1px rgba(21,23,22,.1);overflow:hidden}
+.pp-sim-c{padding:clamp(22px,3vw,34px)}
+.pp-sim-c h3{font-size:clamp(20px,1.9vw,26px);font-family:var(--hx-display);font-weight:620;font-stretch:90%;letter-spacing:-.02em}
+.pp-campo{margin-top:24px}
+.pp-campo>label,.pp-campo>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:500;color:var(--pp-suave)}
+.pp-campo output{font-family:var(--hx-display);font-weight:620;font-stretch:90%;font-size:34px;line-height:1;letter-spacing:-.03em;color:var(--hx-ink);font-variant-numeric:tabular-nums}
+.pp-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:6px 0 0;background:transparent;cursor:pointer;--p:25%}
+.pp-range::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,#1766d8 0%,#16c172 var(--p),var(--hx-mist) var(--p))}
+.pp-range::-moz-range-track{height:8px;border-radius:99px;background:var(--hx-mist)}
+.pp-range::-moz-range-progress{height:8px;border-radius:99px;background:linear-gradient(90deg,#1766d8,#16c172)}
+.pp-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:2px solid var(--hx-ink);box-shadow:0 4px 12px rgba(21,23,22,.2)}
+.pp-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--hx-ink);box-shadow:0 4px 12px rgba(21,23,22,.2)}
+.pp-marca{position:relative;height:20px;font-size:12.5px;color:rgba(21,23,22,.55)}
+.pp-marca span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.pp-marca span:first-child{left:0;transform:none}
+.pp-marca span:last-child{left:auto;right:0;transform:none}
+.pp-seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding:4px;border-radius:16px;background:var(--hx-mist)}
+.pp-seg button{flex:1 1 auto;appearance:none;border:0;background:none;min-height:44px;padding:10px 14px;border-radius:12px;font-size:14.5px;font-weight:600;color:rgba(21,23,22,.62);transition:background-color .2s,color .2s,box-shadow .2s}
+.pp-seg button:hover{color:var(--hx-ink)}
+.pp-seg button[aria-pressed="true"]{background:#fff;color:var(--hx-ink);box-shadow:0 1px 2px rgba(21,23,22,.08),inset 0 0 0 1.5px var(--hx-green)}
+.pp-sim-r{position:relative;display:flex;flex-direction:column;padding:clamp(22px,3vw,34px);background:linear-gradient(160deg,#eef6ff 0%,#eefaf3 100%)}
+.pp-res{display:grid;gap:14px}
+.pp-res>div{padding:18px 20px;border-radius:18px;background:#fff}
+.pp-res span{display:block;font-size:14.5px;color:var(--pp-suave)}
+.pp-res strong{display:block;margin-top:4px;font-family:var(--hx-display);font-weight:620;font-stretch:90%;font-size:clamp(34px,3.8vw,46px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-res small{display:block;margin-top:7px;font-size:14px;line-height:1.35;color:rgba(21,23,22,.62)}
+.pp-res .trava strong{color:rgba(21,23,22,.34)}
+.pp-sim-fala{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;gap:4px;margin-top:16px;min-height:120px}
+.pp-sim-fala .pp-balao{margin-bottom:44px;max-width:24ch;font-size:15.5px;transition:opacity .2s,transform .25s}
+.pp-sim-fala .pp-balao.some{opacity:0;transform:scale(.92)}
+.pp-sim-fala .pp-eve{width:104px}
+.pp-nota{margin:16px 0 0;font-size:13.5px;line-height:1.45;color:rgba(21,23,22,.6)}
+.pp-ganhos-cta{margin-top:26px;text-align:center}
+@media (min-width:900px){.pp-sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="pp-sec pp-sec--ceu" id="ganhos">
+  <div class="pp-in pp-centro">
+    <h2>Duas faixas, sem letra miúda.</h2>
+    <p class="pp-sub">Você ganha quando o cliente fecha. Passou de 5 clientes ativos, ganha também todo mês, enquanto eles continuarem na base.</p>
+    <div class="pp-faixas">
+      <article class="pp-faixa">
+        <h3>Indicador</h3>
+        <p>De 1 a 5 clientes ativos</p>
+        <div class="pp-valor">até R$ 500<small>por cliente que fechar, pago uma vez</small></div>
+        <ul>
+          <li>Bônus a cada implementação paga</li>
+          <li>Selo Partner Prisme para o seu site</li>
+          <li>Apresentação, implantação e suporte por conta da Prisme</li>
+        </ul>
+      </article>
+      <article class="pp-faixa dest">
+        <span class="tag">A partir de 6 clientes ativos</span>
+        <h3>Parceiro Prisme</h3>
+        <p>O bônus continua e entra a recorrência</p>
+        <div class="pp-valor">R$ 50 a R$ 100<small>por mês, por cliente ativo, enquanto ele continuar na base</small></div>
+        <ul>
+          <li>O mesmo bônus a cada cliente novo</li>
+          <li>Recorrência sobre a carteira inteira, não só do sexto em diante</li>
+          <li>Tudo o que a faixa Indicador já tem</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="pp-planos">
+      <table>
+        <caption>Quanto rende cada plano</caption>
+        <thead><tr><th scope="col">Plano do cliente</th><th scope="col">Bônus na implementação</th><th scope="col">Recorrência por mês</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Essencial</th><td>R$ 300</td><td>R$ 50</td></tr>
+          <tr><th scope="row">Integrador</th><td>R$ 400</td><td>R$ 75</td></tr>
+          <tr><th scope="row">IA Power</th><td>R$ 500</td><td>R$ 100</td></tr>
+        </tbody>
+      </table>
+      
+    </div>
+
+    <div class="pp-sim" id="simulador">
+      <div class="pp-sim-c">
+        <h3>Simule a sua carteira</h3>
+        <div class="pp-campo">
+          <label for="ppN">Clientes ativos que você indicou<output id="ppNv" for="ppN">8</output></label>
+          <input class="pp-range" id="ppN" type="range" min="1" max="30" step="1" value="8">
+          <div class="pp-marca" aria-hidden="true"><span>1</span><span style="left:calc(14px + (100% - 28px)*.1724)">6</span><span>30</span></div>
+        </div>
+        <div class="pp-campo">
+          <span id="ppPlanoRot">Plano mais comum entre eles</span>
+          <div class="pp-seg" role="group" aria-labelledby="ppPlanoRot">
+            <button type="button" data-plano="essencial" aria-pressed="true">Essencial</button>
+            <button type="button" data-plano="integrador" aria-pressed="false">Integrador</button>
+            <button type="button" data-plano="iapower" aria-pressed="false">IA Power</button>
+          </div>
+        </div>
+        <p class="pp-nota">Simulação. Considera todos os clientes no mesmo plano, ativos e com a mensalidade em dia.</p>
+      </div>
+      <div class="pp-sim-r" aria-live="polite">
+        <div class="pp-res">
+          <div><span>Bônus de implementação</span><strong id="ppUnico">R$ 2.400</strong><small id="ppUnicoS">8 clientes x R$ 300, pago uma vez por cliente</small></div>
+          <div id="ppMesCx"><span>Recorrência</span><strong id="ppMes">R$ 400 por mês</strong><small id="ppMesS">R$ 4.800 em 12 meses com a carteira ativa</small></div>
+        </div>
+        <div class="pp-sim-fala" aria-hidden="true">
+          <p class="pp-balao" id="ppSimFala">Carteira inteira rendendo todo mês.</p>
+          <span class="pp-eve" id="ppEveSim"></span>
+        </div>
+      </div>
+    </div>
+    <p class="pp-ganhos-cta"><a class="hx-btn" href="#cadastro">Quero ser parceiro</a></p>
+  </div>
+</section>
+
+<style>
+.pp-difs{margin-top:clamp(32px,5svh,56px);display:grid;gap:0 clamp(24px,3vw,48px)}
+.pp-difs>div{padding:22px 0 24px;border-top:1px solid var(--pp-linha)}
+.pp-difs p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--pp-suave)}
+.pp-seu{margin-top:clamp(24px,4svh,40px);display:grid;gap:14px 40px;padding:clamp(22px,3vw,30px);border-radius:22px;border-width:2px}
+.pp-seu ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pp-seu li{position:relative;padding-left:26px;font-size:16px;line-height:1.45}
+.pp-seu li::before{content:"";position:absolute;left:2px;top:.4em;width:12px;height:6.500px;border-left:2px solid var(--hx-green-deep);border-bottom:2px solid var(--hx-green-deep);transform:rotate(-45deg)}
+@media (min-width:820px){.pp-seu{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}}
+.pp-prova{margin:clamp(28px,4svh,44px) 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pp-prova span{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:500}
+@media (min-width:620px){.pp-difs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.pp-difs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="pp-sec" id="por-que">
+  <div class="pp-in">
+    <h2>Por que indicar a Prisme.</h2>
+    <p class="pp-sub">Indicar uma ferramenta coloca a sua reputação em jogo. Por isso o nosso combinado é simples: o seu cliente não fica sozinho.</p>
+    <div class="pp-difs">
+      <div><h3>Você indica. A Prisme faz o resto.</h3><p>Demonstração, implantação em até 7 dias, treinamento e suporte ficam com o nosso time. A sua agência não vira suporte de ferramenta.</p></div>
+      <div><h3>O seu cliente tem um grupo com a gente.</h3><p>Todo cliente, em qualquer plano, tem um grupo no WhatsApp com o time da Prisme. A dúvida é resolvida ali, em vez de voltar para você.</p></div>
+      <div><h3>O seu tráfego passa a ter venda medida.</h3><p>O atendente encerra cada conversa com o motivo e o valor da venda. O lead da campanha deixa de ser só conversa iniciada.</p></div>
+      <div><h3>Relatório pronto a cada 15 dias.</h3><p>Nos dias 1 e 15 o cliente recebe no grupo os números de atendimentos, vendas e conversão. É material para a reunião de resultado de vocês.</p></div>
+      <div><h3>Um time que joga junto com a sua estratégia.</h3><p>Depois de cada relatório, a Prisme alinha o próximo passo com quem cuida do tráfego e traz ideias de integração e de comercial.</p></div>
+      <div><h3>Fácil de explicar para o cliente.</h3><p>API Oficial com o número funcionando também no celular, recursos para controlar o custo de mensagem e plano mensal sem fidelidade.</p></div>
+    </div>
+    
+    <p class="pp-prova">
+      <span class="pp-traco">Provedora de tecnologia da Meta</span>
+      <span class="pp-traco">Canal Faz que Vende no YouTube</span>
+      <span class="pp-traco">Comunidade de donos de pequenas e médias empresas</span>
+    </p>
+  </div>
+</section>
+
+<style>
+.pp-selo-g{margin-top:clamp(32px,5svh,56px);display:grid;gap:18px}
+.pp-selo-v{border-radius:22px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(21,23,22,.1)}
+.pp-selo-p{display:grid;place-items:center;padding:clamp(34px,6vw,60px) 24px;background:var(--hx-mist)}
+.pp-selo-v.esc .pp-selo-p{background:#26302b}
+.pp-selo-p img{display:block;width:min(100%,300px)}
+.pp-selo-i{padding:20px clamp(18px,2.2vw,24px) 22px}
+.pp-selo-i p{margin:6px 0 0;font-size:15px;color:var(--pp-suave)}
+.pp-baixar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pp-baixar a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(21,23,22,.14);font-size:14.5px;font-weight:600;transition:background-color .15s}
+.pp-baixar a:hover{background:var(--hx-mist)}
+.pp-baixar svg,.pp-kit svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp-kit{margin-top:18px;display:grid;gap:18px;padding:clamp(22px,3vw,32px);border-radius:22px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box}
+.pp-kit h3{font-family:var(--hx-display);font-weight:620;font-stretch:90%;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em}
+.pp-kit p{margin:8px 0 0;max-width:52ch;font-size:15.5px;color:var(--pp-suave)}
+.pp-kit-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pp-regras{list-style:none;margin:clamp(26px,4svh,40px) 0 0;padding:0;display:grid;gap:0 clamp(24px,3vw,48px)}
+.pp-regras li{padding:18px 0;border-top:1px solid var(--pp-linha);font-size:15.5px;color:var(--pp-suave)}
+.pp-regras b{display:block;color:var(--hx-ink);font-size:16.5px}
+.pp-cod{margin-top:18px;padding:clamp(20px,2.6vw,28px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(21,23,22,.1)}
+.pp-cod-t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.pp-cod p{margin:6px 0 0;font-size:15px;color:var(--pp-suave)}
+.pp-cod pre{margin:16px 0 0;padding:16px 18px;border-radius:14px;background:var(--hx-mist);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-all;color:#2a2d2b}
+.pp-toast{position:fixed;left:50%;bottom:22px;z-index:120;transform:translate(-50%,20px);max-width:min(92vw,460px);padding:13px 18px;border-radius:14px;background:var(--hx-ink);color:#fff;font-size:14.5px;line-height:1.4;box-shadow:0 16px 40px rgba(21,23,22,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+.pp-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:760px){.pp-selo-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-kit{grid-template-columns:minmax(0,1fr) auto;align-items:center}.pp-regras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="pp-sec pp-sec--salvia" id="selo">
+  <div class="pp-in">
+    <h2>O seu selo Partner Prisme.</h2>
+    <p class="pp-sub">Este é o material para você usar no seu site, nas propostas e nas redes. Baixe o kit, escolha a versão pelo fundo e siga o manual.</p>
+
+    <div class="pp-kit">
+      <div>
+        <h3>Kit completo do parceiro</h3>
+        <p>Um arquivo ZIP com o selo nas duas versões, em PNG, JPEG e SVG, e o manual de uso da marca em PDF.</p>
+      </div>
+      <div class="pp-kit-b">
+        <a class="hx-btn" href="kit/kit-partner-prisme.zip" download data-kit><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Baixar o kit completo</a>
+        <a class="hx-btn hx-btn--light" href="kit/manual-do-selo-partner-prisme.pdf" target="_blank" rel="noopener" data-kit><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Manual da marca (PDF)</a>
+      </div>
+    </div>
+
+    <div class="pp-selo-g">
+      <div class="pp-selo-v">
+        <div class="pp-selo-p"><img src="kit/selo-partner-prisme-claro.svg" alt="Selo Partner Prisme, versão clara" width="285" height="120"></div>
+        <div class="pp-selo-i">
+          <h3>Versão clara</h3>
+          <p>Para fundos claros: site branco, proposta, assinatura de e-mail.</p>
+          <div class="pp-baixar">
+            <a href="kit/selo-partner-prisme-claro.png" download data-kit aria-label="Baixar a versão clara em PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>PNG</a>
+            <a href="kit/selo-partner-prisme-claro.jpg" download data-kit aria-label="Baixar a versão clara em JPEG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>JPEG</a>
+            <a href="kit/selo-partner-prisme-claro.svg" download data-kit aria-label="Baixar a versão clara em SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>SVG</a>
+          </div>
+        </div>
+      </div>
+      <div class="pp-selo-v esc">
+        <div class="pp-selo-p"><img src="kit/selo-partner-prisme-escuro.svg" alt="Selo Partner Prisme, versão escura" width="285" height="120"></div>
+        <div class="pp-selo-i">
+          <h3>Versão escura</h3>
+          <p>Para fundos escuros ou coloridos: rodapé escuro, capa de apresentação, arte para rede social.</p>
+          <div class="pp-baixar">
+            <a href="kit/selo-partner-prisme-escuro.png" download data-kit aria-label="Baixar a versão escura em PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>PNG</a>
+            <a href="kit/selo-partner-prisme-escuro.jpg" download data-kit aria-label="Baixar a versão escura em JPEG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>JPEG</a>
+            <a href="kit/selo-partner-prisme-escuro.svg" download data-kit aria-label="Baixar a versão escura em SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>SVG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pp-cod">
+      <div class="pp-cod-t">
+        <div><h3>Código pronto para o seu site</h3><p>Cole no rodapé ou na página de serviços. O selo já sai no tamanho certo e com o link para a Prisme.</p></div>
+        <button type="button" class="hx-btn hx-btn--light hx-btn--sm" id="ppCopiar">Copiar código</button>
+      </div>
+      <pre id="ppCodigo" tabindex="0">&lt;a href="https://chatbot.prismeapp.com.br/" target="_blank" rel="noopener"&gt;&lt;img src="https://chatbot.prismeapp.com.br/parceiros/kit/selo-partner-prisme-claro.png" alt="Partner Prisme" width="190" height="80"&gt;&lt;/a&gt;</pre>
+    </div>
+
+    <ul class="pp-regras">
+      <li><b>Use os arquivos originais</b>Sem redesenhar, esticar, girar ou trocar as cores.</li>
+      <li><b>Dê espaço ao selo</b>Deixe uma margem livre em volta e não use com menos de 120 px de largura.</li>
+      <li><b>Vale enquanto a parceria estiver ativa</b>O selo fala da sua parceria com a Prisme. Os selos da Meta não entram no seu material.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.pp-duv{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+.pp-duv .hx-btn{margin-top:24px}
+.pp-duv .hx-btn svg{fill:currentColor}
+.pp-faq{max-width:860px}
+@media (min-width:980px){.pp-duv{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.pp-duv>div:first-child{position:sticky;top:100px}}
+.pp-faq details{border-top:1px solid var(--pp-linha)}
+.pp-faq details:last-child{border-bottom:1px solid var(--pp-linha)}
+.pp-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font-size:clamp(17px,1.4vw,19px);font-weight:600;letter-spacing:-.01em}
+.pp-faq summary::-webkit-details-marker{display:none}
+.pp-faq summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border-right:2px solid var(--hx-ink);border-bottom:2px solid var(--hx-ink);transform:rotate(45deg);transition:transform .2s}
+.pp-faq details[open] summary::after{transform:rotate(-135deg)}
+.pp-faq details p{margin:0;padding:0 40px 22px 0;max-width:68ch;font-size:16px;line-height:1.55;color:var(--pp-suave)}
+.pp-faq em{font-style:normal;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fff3d6;font-size:12px;font-weight:600;color:#7a5a12;white-space:nowrap;vertical-align:middle}
+</style>
+<section class="pp-sec" id="duvidas">
+  <div class="pp-in pp-duv">
+    <div>
+      <h2>Dúvidas de quem vai indicar.</h2>
+      <p class="pp-sub">Não achou a sua? Chame o time da Prisme no WhatsApp.</p>
+      <a class="hx-btn hx-btn--light" href="https://wa.me/5524992592320?text=Tenho%20uma%20d%C3%BAvida%20sobre%20o%20programa%20de%20parceiros%20da%20Prisme" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Falar no WhatsApp</a>
+      
+    </div>
+    <div class="pp-faq">
+      <details open>
+        <summary><span>Eu preciso vender, implantar ou dar suporte?</span></summary>
+        <p>Não. Você apresenta o cliente. A demonstração, o contrato, a implantação e o suporte são feitos pelo time da Prisme, em um grupo no WhatsApp com o cliente.</p>
+      </details>
+      <details>
+        <summary><span>Quanto custa para ser parceiro?</span></summary>
+        <p>Nada. O cadastro é gratuito e não existe meta mínima de indicações.</p>
+      </details>
+      <details>
+        <summary><span>Quando a indicação passa a contar?</span></summary>
+        <p>Quando você registra o contato antes da primeira conversa do cliente com a Prisme e ele contrata um plano, com a implementação e a primeira mensalidade pagas.</p>
+      </details>
+      <details>
+        <summary><span>O que é um cliente ativo?</span></summary>
+        <p>É o cliente que você indicou, que continua na base da Prisme e está com a mensalidade em dia.</p>
+      </details>
+      <details>
+        <summary><span>A recorrência vale para todos os meus clientes?</span></summary>
+        <p>Sim. A partir de 6 clientes ativos, você recebe por mês sobre a carteira inteira, e não só do sexto cliente em diante.</p>
+      </details>
+      <details>
+        <summary><span>Como e quando eu recebo?</span></summary>
+        <p>Por PIX, no fechamento de cada mês, mediante nota fiscal da sua empresa. O bônus entra no mês em que o cliente paga a implementação.</p>
+      </details>
+      <details>
+        <summary><span>E se o cliente cancelar?</span></summary>
+        <p>O bônus da implementação continua sendo seu. A recorrência daquele cliente termina quando ele sai da base. Os planos da Prisme não têm fidelidade.</p>
+      </details>
+      <details>
+        <summary><span>Eu recebo os relatórios do meu cliente?</span></summary>
+        <p>O relatório quinzenal vai para o grupo do cliente. Com a autorização dele, você entra no grupo e acompanha junto.</p>
+      </details>
+      <details>
+        <summary><span>Posso usar a marca da Prisme?</span></summary>
+        <p>Pode usar o selo Partner Prisme, seguindo o manual da marca que está nesta página. Os selos da Meta são da Prisme e não entram no seu material.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+.pp-cad{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+.pp-cad ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.pp-cad ol li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--pp-linha);font-size:15.5px;color:var(--pp-suave)}
+.pp-cad ol b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;font-size:15px;color:var(--hx-ink)}
+.pp-cad ol strong{display:block;color:var(--hx-ink);font-size:16.5px}
+.pp-form{padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff;box-shadow:0 22px 50px rgba(21,23,22,.08)}
+.pp-form[hidden],.pp-ok[hidden]{display:none}
+.pp-campos{display:grid;gap:14px}
+.pp-campos label{display:block;font-size:14.5px;font-weight:600}
+.pp-campos label span{font-weight:400;color:rgba(21,23,22,.55)}
+.pp-campos input,.pp-campos select{display:block;width:100%;min-height:50px;margin-top:6px;padding:12px 14px;border:0;border-radius:12px;background:var(--hx-mist);font:inherit;font-size:16px;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(21,23,22,.1);transition:box-shadow .15s}
+.pp-campos select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151716' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+.pp-campos input:focus,.pp-campos select:focus{outline:0;box-shadow:inset 0 0 0 2px var(--hx-eve-b)}
+.pp-campos [aria-invalid="true"]{box-shadow:inset 0 0 0 2px #c2410c}
+.pp-erro{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#fdeee6;color:#9a3412;font-size:14.5px}
+.pp-erro[hidden]{display:none}
+.pp-form .hx-btn{width:100%;margin-top:18px;min-height:52px}
+.pp-seguro{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:rgba(21,23,22,.6)}
+.pp-seguro a{text-decoration:underline;text-underline-offset:3px}
+.pp-ok{padding:clamp(26px,4vw,40px);border-radius:24px;text-align:center}
+.pp-ok .pp-eve{width:120px;margin:0 auto}
+.pp-ok h3{margin-top:10px;font-family:var(--hx-display);font-weight:620;font-stretch:90%;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
+.pp-ok p{margin:10px auto 0;max-width:38ch;color:var(--pp-suave)}
+.pp-ok .hx-btn{margin-top:22px}
+.pp-ok .hx-btn svg{fill:currentColor;stroke:none}
+@media (min-width:620px){.pp-campos{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-campos .larga{grid-column:1/-1}}
+@media (min-width:980px){.pp-cad{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+</style>
+<section class="pp-sec pp-sec--salvia" id="cadastro">
+  <div class="pp-in pp-cad">
+    <div>
+      <h2>Quero ser parceiro.</h2>
+      <p class="pp-sub">Conte quem é você. O time da Prisme te chama no WhatsApp para alinhar os detalhes.</p>
+      <ol>
+        <li><b>1</b><span><strong>A gente te chama no WhatsApp</strong>Uma conversa rápida para conhecer a sua empresa e os seus clientes.</span></li>
+        <li><b>2</b><span><strong>Você recebe o combinado por escrito</strong>As regras de ganho e o jeito de registrar cada indicação.</span></li>
+        <li><b>3</b><span><strong>Você já pode indicar</strong>Cada indicação fica registrada no seu nome.</span></li>
+      </ol>
+    </div>
+    <div>
+      <form class="pp-form" id="ppForm" novalidate>
+        <input type="text" id="pp-website" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <div class="pp-campos">
+          <label>Seu nome<input id="pp-nome" type="text" autocomplete="name" required placeholder="Nome e sobrenome"></label>
+          <label>Empresa<input id="pp-empresa" type="text" autocomplete="organization" required placeholder="Nome da agência ou empresa"></label>
+          <label>WhatsApp<input id="pp-whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(DDD) 9 9999-9999"></label>
+          <label>E-mail<input id="pp-email" type="email" autocomplete="email" required placeholder="voce@empresa.com"></label>
+          <label>O que a sua empresa faz
+            <select id="pp-perfil" required>
+              <option value="">Escolha uma opção</option>
+              <option>Agência de tráfego pago</option>
+              <option>Agência de marketing ou social media</option>
+              <option>Consultoria</option>
+              <option>Empresa de software</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Quantos clientes você atende hoje
+            <select id="pp-clientes">
+              <option value="">Escolha uma opção</option>
+              <option>Até 5</option>
+              <option>De 6 a 20</option>
+              <option>De 21 a 50</option>
+              <option>Mais de 50</option>
+            </select>
+          </label>
+          <label class="larga">Site ou Instagram <span>(opcional)</span><input id="pp-presenca" type="text" autocomplete="url" placeholder="suaagencia.com.br ou @suaagencia"></label>
+        </div>
+        <p class="pp-erro" id="ppErro" role="alert" hidden></p>
+        <button type="submit" class="hx-btn" id="ppEnviar">Enviar cadastro</button>
+        <p class="pp-seguro">Seus dados vão apenas para o time da Prisme. Veja a <a href="https://www.prismesales.com.br/politica-de-privacidade" target="_blank" rel="noopener noreferrer">política de privacidade</a>.</p>
+      </form>
+      <div class="pp-ok pp-traco" id="ppOk" hidden>
+        <span class="pp-eve" id="ppEveOk" aria-hidden="true"></span>
+        <h3 id="ppOkT" tabindex="-1">Cadastro recebido!</h3>
+        <p id="ppOkP">O time da Prisme vai te chamar no WhatsApp. Se preferir, comece a conversa agora.</p>
+        <a class="hx-btn" href="https://wa.me/5524992592320?text=Quero%20ser%20parceiro%20da%20Prisme" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+/* ================= RODAPÉ ================= */
+.rp{background:#fff;border-top:1px solid rgba(21,23,22,.08);color:rgba(21,23,22,.7);font-size:15px;line-height:1.5}
+.rp-in{max-width:1180px;margin:0 auto;padding:clamp(40px,7svh,72px) clamp(20px,4vw,40px) clamp(96px,14svh,120px)}
+.rp-topo{display:grid;gap:34px}
+.rp-logo{display:inline-flex;align-items:center;min-height:44px;gap:9px;color:var(--hx-ink);text-decoration:none}
+.rp-logo img{width:38px;height:38px}
+.rp-logo b{font-family:var(--hx-display);font-size:24px;font-weight:700;letter-spacing:-.02em}
+.rp-logo span{padding:3px 8px;border-radius:7px;background:var(--hx-mist);font-size:12px;font-weight:700}
+.rp-marca p{max-width:34ch;margin:16px 0 0}
+.rp-redes{display:flex;gap:8px;margin-top:20px}
+.rp-redes a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hx-mist);color:var(--hx-ink);transition:background-color .2s,color .2s,transform .2s}
+.rp-redes a:hover{background:var(--hx-ink);color:#fff;transform:translateY(-2px)}
+.rp-redes svg{height:19px;width:auto}
+.rp-col{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.rp-col a,.rp-col span{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+/* botão de parceiros: contorno em degradê do azul da Eve ao verde da Prisme */
+.rp-col a.rp-parc{margin:4px 0;padding:0 18px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box;font-weight:600;color:var(--hx-ink);transition:box-shadow .2s,transform .2s}
+.rp-col a.rp-parc:hover{color:var(--hx-ink);box-shadow:0 8px 22px rgba(23,102,216,.18);transform:translateY(-1px)}
+.rp-col h3{margin:0 0 2px;font-family:var(--hx-body);font-size:15px;font-weight:700;color:var(--hx-ink)}
+.rp a{color:inherit;text-decoration:none;transition:color .2s}
+.rp a.rp-logo,.rp-redes a,.rp-eco a{color:var(--hx-ink)}
+.rp-redes a:hover{color:#fff}
+.rp-col a:hover,.rp-eco a:hover{color:var(--hx-green-deep)}
+.rp-eco{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(32px,5svh,52px);padding:18px;border-radius:20px;background:var(--hx-mist)}
+.rp-eco span{flex-basis:100%;font-weight:600;color:var(--hx-ink)}
+.rp-eco a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(21,23,22,.08)}
+.rp-base{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:13.5px}
+.rp-base p{margin:0}
+.rp-cor{display:inline-block;width:14px;height:14px;vertical-align:-2px;color:var(--hx-green)}
+.rp :focus-visible{outline:2px solid var(--hx-eve-b);outline-offset:3px;border-radius:8px}
+@media (min-width:760px){
+  .rp-topo{grid-template-columns:2fr 1fr 1fr 1fr}
+  .rp-eco span{flex-basis:auto;margin-right:6px}
+  .rp-base{flex-direction:row;justify-content:space-between}
+}
+
+
+</style>
+<footer class="rp" id="rodape">
+  <div class="rp-in">
+    <div class="rp-topo">
+      <div class="rp-marca">
+        <a class="rp-logo" href="#topo" aria-label="Prisme Chatbot, voltar ao início"><img loading="lazy" decoding="async" src="../assets/img/logo-simbolo.svg" alt="" width="40" height="40"><b>Prisme</b><span>Chatbot</span></a>
+        <p>Conectamos sua empresa ao futuro do atendimento. Automação, IA e humanização em uma única plataforma.</p>
+        <div class="rp-redes">
+          <a href="https://instagram.com/prisme.sales" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Prisme"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+          <a href="https://www.youtube.com/@fazqvende" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Prisme"><svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a>
+        </div>
+      </div>
+      <nav class="rp-col" aria-label="Soluções">
+        <h3>Soluções</h3>
+        <a href="../#coex">WhatsApp API</a>
+        <a href="../#na-pratica">Chatbot IA</a>
+        <a href="../#modulos">CRM de Vendas</a>
+      </nav>
+      <nav class="rp-col" aria-label="Parceiros">
+        <h3>Parceiros</h3>
+        <a class="rp-parc" href="#cadastro">Seja parceiro</a>
+        <a href="#selo">Selo Partner Prisme</a>
+      </nav>
+      <div class="rp-col">
+        <h3>Legal</h3>
+        <a href="https://www.prismesales.com.br/politica-de-privacidade">Política de Privacidade</a>
+        <span>CNPJ: 34.322.622/0001-58</span>
+      </div>
+    </div>
+    <nav class="rp-eco" aria-label="Ecossistema Prisme">
+      <span>Conheça o ecossistema Prisme</span>
+      <a href="https://www.prismesales.com.br/">Prisme Sales</a>
+      <a href="https://consultoria.prismeapp.com.br/">Consultoria Meta</a>
+      <a href="https://mentoria.prismeapp.com.br/">Consultoria com Nattan Lima</a>
+      <a href="https://www.prismesales.com.br/blog">Blog</a>
+    </nav>
+    <div class="rp-base">
+      <p>&copy; 2026 Prisme Sales. Todos os direitos reservados.</p>
+      <p>Feito com <svg class="rp-cor" viewBox="0 0 24 24" fill="currentColor" aria-label="carinho" role="img"><path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .500-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg> por Lima Consultoria</p>
+    </div>
+  </div>
+</footer>
+
+<div class="pp-toast" id="ppToast" role="status"></div>
+
+<script>
+/* ===== Rastreamento de conversão (GA4/Meta: sem efeito até serem configurados; OpenAI Ads: ativo) =====
+   Mapa: evento interno -> evento padrão do OpenAI Ads Pixel (oaiq).
+   Eventos fora do mapa (ex.: abrir_agendamento) não vão para a OpenAI de propósito,
+   para não poluir a otimização da campanha com sinais fracos de topo de funil. */
+(function () {
+  var OAI_EVENTS = {
+    /* conversão principal (mesmo evento configurado no Ads Manager): cadastro preenchido para agendar a call */
+    cadastro_concluido:      { name: 'checkout_started',      data: { type: 'contents' } },
+    agendamento_qualificado: { name: 'appointment_scheduled', data: { type: 'customer_action' } },
+    contato_whatsapp:        { name: 'lead_created',          data: { type: 'customer_action' } }
+  };
+  window.trackEvent = function (name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+    if (typeof fbq === 'function') fbq('trackCustom', name, params || {});
+    var oai = (typeof oaiq === 'function') ? OAI_EVENTS[name] : null;
+    if (oai) {
+      /* event_id permite deduplicar com o mesmo evento enviado pelo Worker (CAPI) */
+      if (params && params.event_id) oaiq('measure', oai.name, oai.data, { event_id: params.event_id });
+      else oaiq('measure', oai.name, oai.data);
+    }
+  };
+  /* clique em qualquer botão de WhatsApp */
+  document.addEventListener('click', function (e) {
+    var wa = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (wa) {
+      var m = wa.href.match(/Plano%20([^&]+)/);
+      window.trackEvent('contato_whatsapp', { plano: m ? decodeURIComponent(m[1]).trim() : 'geral' });
+    }
+  });
+})();
+</script>
+<script src="../assets/parceiros.js?v=7151245e" defer></script>
+</body>
+</html>
