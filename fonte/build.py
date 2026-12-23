@@ -125,7 +125,7 @@ emojis = ''.join('.em-%s{background-image:url("%s")}' % (os.path.basename(f)[:-5
 IMGS = [('{{LOGO}}', 'logo-simbolo.svg', 'image/svg+xml'), ('{{SELO_META}}', 'img/selo-provedor-meta.avif', 'image/avif'),
         ('{{SELO_PARTNER}}', 'img/meta-business-partner.avif', 'image/avif'), ('{{SELO_WA}}', 'img/whatsapp-business-api.avif', 'image/avif'),
         ('{{CANAL_LOGO}}', 'img/canal-logo.webp', 'image/webp'), ('{{CANAL_FOTO}}', 'img/canal-foto.webp', 'image/webp'),
-        ('{{COEX}}', 'img/coexistencia.webp', 'image/webp')]
+        ('{{COEX}}', 'img/coexistencia.webp', 'image/webp'), ('{{SINO}}', 'img/sino-fazqvende.webp', 'image/webp')]
 FONTES = [('{{FONT_DISPLAY}}', 'bricolage-grotesque-latin-wdth-normal.woff2'), ('{{FONT_BODY}}', 'dm-sans-latin-wght-normal.woff2')]
 
 rep = {
@@ -191,7 +191,7 @@ if UNICO:
     open(UNICO + '/index.html', 'w', encoding='utf-8').write(h)
     print('prévia:', UNICO + '/index.html', len(h) // 1024, 'KB')
     pg, js_pg = parceiros()
-    sub_pg = {m: v for m, v in sub.items() if m in ('{{LOGO}}', '{{FONT_DISPLAY}}', '{{FONT_BODY}}')}
+    sub_pg = {m: v for m, v in sub.items() if m in ('{{LOGO}}', '{{SINO}}', '{{FONT_DISPLAY}}', '{{FONT_BODY}}')}
     sub_pg.update({'{{SITE}}': 'https://chatbot.prismeapp.com.br/', '{{KIT}}': '#', '{{PREVIA}}': ' data-previa',
                    '{{SELO_CLARO}}': uri('image/svg+xml', KIT + '/selo-partner-prisme-claro.svg'),
                    '{{SELO_ESCURO}}': uri('image/svg+xml', KIT + '/selo-partner-prisme-escuro.svg'),
@@ -256,7 +256,7 @@ else:
         for ext in ('svg', 'png', 'jpg'):
             assert os.path.exists('%s/%s.%s' % (KIT, arq, ext)), 'falta o selo: rode python3 fonte/selo/gerar.py'
     assert os.path.exists(KIT + '/kit-partner-prisme.zip') and os.path.exists(KIT + '/manual-do-selo-partner-prisme.pdf'), 'falta o kit: rode python3 fonte/selo/gerar.py'
-    sub_pg = {'{{LOGO}}': '../' + sub['{{LOGO}}'], '{{FONT_DISPLAY}}': '../' + sub['{{FONT_DISPLAY}}'], '{{FONT_BODY}}': '../' + sub['{{FONT_BODY}}'],
+    sub_pg = {'{{LOGO}}': '../' + sub['{{LOGO}}'], '{{SINO}}': '../' + sub['{{SINO}}'], '{{FONT_DISPLAY}}': '../' + sub['{{FONT_DISPLAY}}'], '{{FONT_BODY}}': '../' + sub['{{FONT_BODY}}'],
               '{{SITE}}': '../', '{{KIT}}': 'kit/', '{{PREVIA}}': '',
               '{{SELO_CLARO}}': 'kit/selo-partner-prisme-claro.svg', '{{SELO_ESCURO}}': 'kit/selo-partner-prisme-escuro.svg'}
     js_pg = eve + '\n' + js_pg

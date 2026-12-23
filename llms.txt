@@ -28,7 +28,7 @@ Idioma: português do Brasil
 - Suporte no grupo: todo cliente, em qualquer plano, tem um grupo de WhatsApp com o time da Prisme e a assistente Eve para dúvidas e dicas.
 - Relatório quinzenal: nos dias 1 e 15 o cliente recebe no grupo os números de atendimento, vendas e conversão, com recomendações.
 - Controle de custo da API Oficial: o Concatenador junta mensagens enviadas em sequência em uma só cobrança; o Modo Híbrido envia parte das mensagens pela conexão do aplicativo, sem custo por mensagem, e deve ser usado com cuidado, como paliativo.
-- Comunidade Faz que Vende: canal no YouTube (https://www.youtube.com/@fazqvende) e comunidade no WhatsApp para donos de pequenas e médias empresas.
+- Comunidade Faz que Vende: canal no YouTube (https://www.youtube.com/@fazqvende) e comunidade no WhatsApp para donos de pequenas e médias empresas. O mesmo time mantém o portal FazQVende Notícias (https://fazqvende.com.br/) e a Escola FazQVende (https://fazqvende.com.br/escola), com passo a passo para vender mais com IA e WhatsApp.
 
 ## Planos
 
