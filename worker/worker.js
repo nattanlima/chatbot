@@ -89,14 +89,31 @@ export default {
     const empresa = String(data.empresa || '').slice(0, 160).trim();
     if (!nome || !whatsapp || !email) return json({ ok: false, error: 'missing_fields' }, 422, origin, env);
 
+    // Cadastro vindo da pagina de parceiros (/parceiros/): e-mail proprio e nenhuma conversao de anuncio
+    const parceiro = data.tipo === 'parceiro';
+
     // Conversao OpenAI Ads (fire-and-forget: nao atrasa nem bloqueia a resposta)
-    if (env.OPENAI_ADS_API_KEY) {
+    if (env.OPENAI_ADS_API_KEY && !parceiro) {
       const capi = sendOpenAIAdsEvent(env, data);
       if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(capi); else await capi;
     }
 
-    const subject = `Novo lead — ${nome}${empresa ? ' (' + empresa + ')' : ''} • ${label(data.agenda)}`;
-    const html =
+    const perfil = String(data.perfil || '').slice(0, 80).trim();
+    const subject = parceiro
+      ? `Novo parceiro: ${nome}${empresa ? ' (' + empresa + ')' : ''}${perfil ? ' • ' + perfil : ''}`
+      : `Novo lead — ${nome}${empresa ? ' (' + empresa + ')' : ''} • ${label(data.agenda)}`;
+    const html = parceiro ?
+      `<h2 style="font-family:sans-serif">Novo cadastro no programa de parceiros</h2>
+       <table style="font-family:sans-serif;border-collapse:collapse" cellpadding="6">
+         <tr><td><b>Nome</b></td><td>${esc(nome)}</td></tr>
+         <tr><td><b>WhatsApp</b></td><td>${esc(whatsapp)}</td></tr>
+         <tr><td><b>E-mail</b></td><td>${esc(email)}</td></tr>
+         <tr><td><b>Empresa</b></td><td>${esc(empresa || '-')}</td></tr>
+         <tr><td><b>O que a empresa faz</b></td><td>${esc(perfil || '-')}</td></tr>
+         <tr><td><b>Clientes atendidos hoje</b></td><td>${esc(String(data.clientes || '-').slice(0, 40))}</td></tr>
+         <tr><td><b>Site ou Instagram</b></td><td>${esc(String(data.presenca || '-').slice(0, 160))}</td></tr>
+         <tr><td><b>Origem</b></td><td>${esc(data.origem || '-')}</td></tr>
+       </table>` :
       `<h2 style="font-family:sans-serif">Novo lead pelo agendamento</h2>
        <table style="font-family:sans-serif;border-collapse:collapse" cellpadding="6">
          <tr><td><b>Nome</b></td><td>${esc(nome)}</td></tr>

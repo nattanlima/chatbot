@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "python3 fonte/build.py",
-    "test": "node test/test.cjs && node test/worker.test.mjs"
+    "test": "node test/test.cjs && node test/parceiros.test.cjs && node test/worker.test.mjs"
   },
   "repository": {
     "type": "git",

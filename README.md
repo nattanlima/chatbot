@@ -15,9 +15,9 @@ Quem manda é a pasta [`fonte/`](fonte/). O `index.html`, o `assets/site.js` e o
 da raiz são **saída do build**: o que for editado direto neles se perde na próxima geração.
 
 ```bash
-python3 fonte/build.py                 # produção: regrava index.html e assets/
-python3 fonte/build.py --unico /tmp/x  # prévia: um index.html só, com tudo embutido, sem rastreamento
-npm test                               # 130 checagens da página + 39 do Worker
+python3 fonte/build.py                 # produção: regrava index.html, parceiros/index.html e assets/
+python3 fonte/build.py --unico /tmp/x  # prévia: um index.html só (e /tmp/x/parceiros/index.html), com tudo embutido, sem rastreamento
+npm test                               # 130 checagens da página + 52 da página de parceiros + 47 do Worker
 ```
 
 Editou um arquivo de `fonte/` direto pelo GitHub? Não precisa rodar nada: o Action `site`
@@ -29,6 +29,9 @@ regera a página e commita o resultado sozinho depois do push na `main`.
 
 ```
 index.html               # GERADO: a página (marcação + CSS)
+parceiros/index.html     # GERADO: página do programa de parceiros (chatbot.prismeapp.com.br/parceiros/)
+parceiros/kit/           # selo Partner Prisme (SVG, PNG, JPEG, claro e escuro), manual em PDF e o ZIP. Gerado por fonte/selo/gerar.py
+assets/parceiros.js      # GERADO: personagem Eve + script da página de parceiros
 assets/site.js           # GERADO: personagem Eve + script da página
 assets/imagens.css       # GERADO: fotos dos balões e ilustrações, em um download só
 assets/fonts/            # Bricolage Grotesque e DM Sans variáveis (licença OFL)
@@ -39,7 +42,10 @@ assets/3d/               # cena 3D do bloco "Foi feito pra mim?" (three.js empac
 fonte/build.py                  # monta tudo
 fonte/pagina.src.html           # página principal: topo, bloco 3D, visões por porte, custos, planos
 fonte/diferenciais.src.*        # seção "Coisas que só a Prisme tem"
-fonte/rodape-agenda.src.*       # rodapé e popup de agendamento
+fonte/rodape-agenda.src.*       # rodapé e popup de agendamento (o rodapé também vai para a página de parceiros)
+fonte/parceiros.src.html        # página de parceiros: como funciona, faixas de ganho, simulador, selo, dúvidas, cadastro
+fonte/cabecalho-parceiros.html  # <head> de produção da página de parceiros (sem pixel de anúncios)
+fonte/selo/                     # gerar.py desenha o selo e monta o manual (manual.src.html) e o ZIP
 fonte/cabecalho-producao.html   # <head> de produção: SEO, Open Graph, pixel, dados estruturados
 fonte/rastreamento.js           # trackEvent e clique em WhatsApp
 fonte/eve-character.js          # a Eve (SVG animado)
@@ -68,6 +74,10 @@ fonte/prerender.cjs      # grava no HTML o conteúdo da visão padrão, para que
 | Planos, preços e balões de cada item | `fonte/pagina.src.html`, seção `#planos` (atributos `data-dica`) |
 | Diferenciais (Flows, suporte, relatório, comunidade) | `fonte/diferenciais.src.js` (`FLOWS`, `SUP`, `REL`, `FALAS`) |
 | Rodapé e perguntas do agendamento | `fonte/rodape-agenda.src.html` e `.js` (`PERG`, `AGENDAS`) |
+| Página de parceiros (textos, faixas, dúvidas, cadastro) | `fonte/parceiros.src.html` |
+| Valores do simulador de ganhos | `fonte/parceiros.src.html`, objeto `PLANOS` e `CORTE` (a tabela "Quanto rende cada plano" tem de bater: o teste confere) |
+| Selo Partner Prisme e manual da marca | `fonte/selo/gerar.py` e `fonte/selo/manual.src.html`, depois `python3 fonte/selo/gerar.py` |
+| Botão Parceiros do menu e do rodapé | `fonte/pagina.src.html` (`.hx-parc`) e `fonte/rodape-agenda.src.html` (`.rp-parc`) |
 | Áudios da Eve (arquivo, transcrição, reações) | `fonte/pagina.src.html`, objeto `AUD` |
 | Título, descrição, Open Graph, pixel | `fonte/cabecalho-producao.html` |
 | URL do Worker | `fonte/cabecalho-producao.html`, `<meta name="lead-endpoint">` |
@@ -78,6 +88,25 @@ Cada seção com áudio tem uma entrada em `AUD`, com o mp3 e os trechos
 `[início, fim, bloco, texto, reação]`. Os tempos vêm das pausas da gravação
 (`ffmpeg -af silencedetect`), e `env` é o volume a cada 50 ms, que move as ondas atrás dela.
 O áudio só é baixado quando a pessoa toca na Eve e volta ao começo quando a seção sai da tela.
+
+---
+
+## Página de parceiros
+
+`/parceiros/` é uma segunda página do mesmo site, para agências, consultorias e empresas de software que indicam o chatbot.
+
+- **Fonte:** `fonte/parceiros.src.html`. O build grava `parceiros/index.html` e `assets/parceiros.js`.
+- **Só na prévia:** tudo entre `<!--PREVIA-->` e `<!--/PREVIA-->` aparece na prévia (`--unico`) e sai da produção.
+  É onde ficam os avisos de regra ainda não confirmada e blocos sugeridos que esperam decisão.
+- **Selo e manual:** os arquivos de `parceiros/kit/` são gerados por `python3 fonte/selo/gerar.py` e ficam no repositório.
+  O build do site não roda esse script (ele precisa de `fonttools`, `brotli`, `uharfbuzz`, `Pillow`, `rsvg-convert` e Chrome com `playwright`).
+  O texto do selo vira contorno, então os arquivos não dependem de fonte instalada.
+- **Cadastro:** vai para o mesmo Worker de leads, com `tipo: "parceiro"`. O Worker manda um e-mail próprio
+  ("Novo parceiro: ...") e não dispara conversão de anúncio. Enquanto o Worker novo não for publicado
+  (`npx wrangler deploy`), o cadastro chega no e-mail antigo de lead, com o resumo no campo "Agenda escolhida".
+- **Sem pixel:** a página não carrega o pixel da OpenAI Ads nem a Tag Klicou. Cadastro de parceiro não é conversão de campanha.
+- **Rodapé:** é o do site, com as âncoras apontando para a página principal e sem o link de Tráfego Pago
+  (quem lê a página é agência).
 
 ---
 
@@ -172,8 +201,9 @@ npx wrangler secret put RESEND_API_KEY
 
 ```bash
 npm install
-node test/test.cjs         # página: agendamento, envio do lead, pixel, dependências, conteúdo (130 checagens)
-node test/worker.test.mjs  # Worker: CORS, Resend, honeypot, OpenAI CAPI (39 checagens)
+node test/test.cjs            # página: agendamento, envio do lead, pixel, dependências, conteúdo (130 checagens)
+node test/parceiros.test.cjs  # página de parceiros: texto, links, kit do selo, simulador e cadastro (52 checagens)
+node test/worker.test.mjs     # Worker: CORS, Resend, honeypot, OpenAI CAPI, cadastro de parceiro (47 checagens)
 ```
 
 Os testes não usam rede: o `jsdom` executa o `index.html` e o `assets/site.js` reais,

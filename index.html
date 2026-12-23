@@ -131,17 +131,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hx-logo img{width:30px;height:30px;display:block}
 .hx-logo span{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .hx-logo em{font-style:normal;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--hx-mist);font-size:11px;font-weight:700;vertical-align:middle}
-.hx-links{flex:1;display:none;justify-content:center;gap:24px}
+.hx-links{flex:1;display:none;justify-content:center;align-items:center;gap:22px}
 .hx-links a{font-size:14px;font-weight:500;color:rgba(21,23,22,.6);white-space:nowrap;transition:color .15s}
 .hx-links a:hover{color:var(--hx-ink)}
+/* botão de parceiros: contorno em degradê do azul da Eve ao verde da Prisme */
+.hx-links a.hx-parc{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box;font-weight:600;color:var(--hx-ink);transition:box-shadow .2s}
+.hx-links a.hx-parc:hover{box-shadow:0 6px 18px rgba(23,102,216,.2)}
 .hx-navcta{margin-left:auto}
 .hx-nav:not(.is-rolled) .hx-links,.hx-nav:not(.is-rolled) .hx-navcta{display:none}
 .hx-nav.is-rolled .hx-links,.hx-nav.is-rolled .hx-navcta{animation:hx-menu .45s cubic-bezier(.22,1,.36,1) .12s both}
 @keyframes hx-menu{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .hx-logo{will-change:transform}
-.hx-nav.is-rolled .hx-cap{justify-content:flex-start;max-width:880px;border-radius:16px;border-color:rgba(21,23,22,.06);background:rgba(255,255,255,.72);
+.hx-nav.is-rolled .hx-cap{justify-content:flex-start;max-width:980px;border-radius:16px;border-color:rgba(21,23,22,.06);background:rgba(255,255,255,.72);
   box-shadow:0 8px 30px rgba(21,23,22,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-@media (min-width:900px){.hx-links{display:flex}.hx-navcta{margin-left:0}}
+@media (min-width:1000px){.hx-links{display:flex}.hx-navcta{margin-left:0}}
 
 /* ================= BOTÕES ================= */
 .hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:var(--hx-ink);color:#fff;
@@ -1082,6 +1085,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rp-redes svg{height:19px;width:auto}
 .rp-col{display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .rp-col a,.rp-col span{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+/* botão de parceiros: contorno em degradê do azul da Eve ao verde da Prisme */
+.rp-col a.rp-parc{margin:4px 0;padding:0 18px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--hx-ia) border-box;font-weight:600;color:var(--hx-ink);transition:box-shadow .2s,transform .2s}
+.rp-col a.rp-parc:hover{color:var(--hx-ink);box-shadow:0 8px 22px rgba(23,102,216,.18);transform:translateY(-1px)}
 .rp-col h3{margin:0 0 2px;font-family:var(--hx-body);font-size:15px;font-weight:700;color:var(--hx-ink)}
 .rp a{color:inherit;text-decoration:none;transition:color .2s}
 .rp a.rp-logo,.rp-redes a,.rp-eco a{color:var(--hx-ink)}
@@ -1095,7 +1101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rp-cor{display:inline-block;width:14px;height:14px;vertical-align:-2px;color:var(--hx-green)}
 .rp :focus-visible{outline:2px solid var(--hx-eve-b);outline-offset:3px;border-radius:8px}
 @media (min-width:760px){
-  .rp-topo{grid-template-columns:2fr 1fr 1fr}
+  .rp-topo{grid-template-columns:2fr 1fr 1fr 1fr}
   .rp-eco span{flex-basis:auto;margin-right:6px}
   .rp-base{flex-direction:row;justify-content:space-between}
 }
@@ -1322,6 +1328,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="#modo-hibrido">Custos</a>
       <a href="#so-a-prisme">Diferenciais</a>
       <a href="#planos">Planos</a>
+      <a class="hx-parc" href="parceiros/">Parceiros</a>
     </div>
     <a class="hx-btn hx-btn--sm hx-navcta" href="#planos">Ver Planos</a>
   </nav>
@@ -1790,6 +1797,11 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a href="#coex">WhatsApp API</a>
         <a href="#na-pratica">Chatbot IA</a>
         <a href="#modulos">CRM de Vendas</a>
+      </nav>
+      <nav class="rp-col" aria-label="Parceiros">
+        <h3>Parceiros</h3>
+        <a class="rp-parc" href="parceiros/">Seja parceiro</a>
+        <a href="parceiros/#selo">Selo Partner Prisme</a>
       </nav>
       <div class="rp-col">
         <h3>Legal</h3>
