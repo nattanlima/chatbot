@@ -24,7 +24,7 @@
       f0c:'Bateu a fome? 🍔🍟 O cardápio abre na conversa, com foto e preço, e o pedido já cai pronto na fila 🔥',
       f1:'Aqui ninguém fica sozinho 💬 Todo cliente tem um grupo no WhatsApp comigo e com o time. Mandou print ou vídeo? A gente resolve junto 🙌 Em qualquer plano!',
       f2:'Dia 1 e dia 15 eu mando os números da sua operação no grupo 📊 E o time já chega com ideia pro tráfego e pro comercial 💡🚀',
-      f3:'A Prisme é parceira da Meta ✅ E você ainda leva o Faz que Vende junto: canal no YouTube e comunidade pra vender mais ▶️🔥'
+      f3:'A Prisme é parceira da Meta ✅ E você ainda leva o Faz que Vende junto: canal no YouTube, comunidade, portal de notícias 🔔 e escola pra vender mais ▶️🔥'
     };
     var falaBox=$('spFala'),falasEl=$('spFalas'),hostS=$('spEve'),eveS=null,eveAqui=false,falaT=[],falaAtual='f0a';
     Object.keys(FALAS).forEach(function(k){var p=document.createElement('p');p.setAttribute('data-k',k);p.textContent=FALAS[k];falasEl.appendChild(p);});

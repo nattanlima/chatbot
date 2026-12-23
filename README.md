@@ -17,7 +17,7 @@ da raiz são **saída do build**: o que for editado direto neles se perde na pr�
 ```bash
 python3 fonte/build.py                 # produção: regrava index.html, parceiros/index.html e assets/
 python3 fonte/build.py --unico /tmp/x  # prévia: um index.html só (e /tmp/x/parceiros/index.html), com tudo embutido, sem rastreamento
-npm test                               # 130 checagens da página + 52 da página de parceiros + 47 do Worker
+npm test                               # 136 checagens da página + 52 da página de parceiros + 47 do Worker
 ```
 
 Editou um arquivo de `fonte/` direto pelo GitHub? Não precisa rodar nada: o Action `site`
@@ -78,6 +78,7 @@ fonte/prerender.cjs      # grava no HTML o conteúdo da visão padrão, para que
 | Valores do simulador de ganhos | `fonte/parceiros.src.html`, objeto `PLANOS` e `CORTE` (a tabela "Quanto rende cada plano" tem de bater: o teste confere) |
 | Selo Partner Prisme e manual da marca | `fonte/selo/gerar.py` e `fonte/selo/manual.src.html`, depois `python3 fonte/selo/gerar.py` |
 | Botão Parceiros do menu e do rodapé | `fonte/pagina.src.html` (`.hx-parc`) e `fonte/rodape-agenda.src.html` (`.rp-parc`) |
+| Botões amarelos do portal e da Escola FazQVende | `fonte/diferenciais.src.html` (`.com-fz`, no cartão do canal) e `fonte/rodape-agenda.src.html` (`.rp-fz`). O sino é `fonte/dados/img/sino-fazqvende.webp`, o mesmo do portal |
 | Áudios da Eve (arquivo, transcrição, reações) | `fonte/pagina.src.html`, objeto `AUD` |
 | Título, descrição, Open Graph, pixel | `fonte/cabecalho-producao.html` |
 | URL do Worker | `fonte/cabecalho-producao.html`, `<meta name="lead-endpoint">` |
@@ -201,7 +202,7 @@ npx wrangler secret put RESEND_API_KEY
 
 ```bash
 npm install
-node test/test.cjs            # página: agendamento, envio do lead, pixel, dependências, conteúdo (130 checagens)
+node test/test.cjs            # página: agendamento, envio do lead, pixel, dependências, conteúdo (136 checagens)
 node test/parceiros.test.cjs  # página de parceiros: texto, links, kit do selo, simulador e cadastro (52 checagens)
 node test/worker.test.mjs     # Worker: CORS, Resend, honeypot, OpenAI CAPI, cadastro de parceiro (47 checagens)
 ```

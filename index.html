@@ -1000,6 +1000,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .com-insc:hover{background:#2a2d2b}
 .com-ytic{flex:none;display:inline-grid;width:21px;height:15px;border-radius:4px;background:linear-gradient(#fff,#fff) center/52% 56% no-repeat}
 .com-ytic svg{display:block;width:100%;height:100%;fill:#f03}
+/* portal de notícias e escola do Faz que Vende: amarelo e sino da marca deles (#fccb02) */
+.com-fz{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 9px 9px}
+.com-am{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:12px;background:#fccb02;color:#0e0e0e;font-size:13.5px;font-weight:700;line-height:1.15;text-decoration:none;text-align:left;transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.com-am:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(252,203,2,.5)}
+.com-am:active{transform:scale(.98)}
+.com-am img,.com-am svg{flex:none;display:block;width:26px;height:26px}
+.com-am svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .com-videos{flex:none;display:grid;gap:4px;padding:0 9px 10px}
 .com-videos a{display:flex;align-items:center;gap:10px;padding:5px;border-radius:12px;text-decoration:none;color:inherit;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1),background-color .25s}
 .com-videos a.on{opacity:1;transform:none}
@@ -1096,6 +1103,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rp-eco{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(32px,5svh,52px);padding:18px;border-radius:20px;background:var(--hx-mist)}
 .rp-eco span{flex-basis:100%;font-weight:600;color:var(--hx-ink)}
 .rp-eco a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(21,23,22,.08)}
+/* portal e escola do Faz que Vende: amarelo e sino da marca deles */
+.rp-eco a.rp-fz{gap:8px;padding-left:12px;background:#fccb02;box-shadow:none;font-weight:700;color:#0e0e0e;transition:box-shadow .2s,transform .2s}
+.rp-eco a.rp-fz:hover{color:#0e0e0e;box-shadow:0 8px 18px rgba(252,203,2,.5);transform:translateY(-1px)}
+.rp-eco a.rp-fz img,.rp-eco a.rp-fz svg{flex:none;display:block;width:24px;height:24px}
+.rp-eco a.rp-fz svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rp-base{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:13.5px}
 .rp-base p{margin:0}
 .rp-cor{display:inline-block;width:14px;height:14px;vertical-align:-2px;color:var(--hx-green)}
@@ -1713,6 +1725,10 @@ button{font:inherit;color:inherit;cursor:pointer}
               <div><b>Faz que Vende</b><span>@fazqvende</span><span><strong id="comN">110 mil+</strong> inscritos</span></div>
               <a class="com-insc" href="https://www.youtube.com/@fazqvende" target="_blank" rel="noopener"><i class="com-ytic"><svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></i>Inscrever-se</a>
             </div>
+            <div class="com-fz">
+              <a class="com-am" href="https://fazqvende.com.br/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/img/sino-fazqvende.webp" alt="" width="26" height="26"><span>FazQVende Notícias</span></a>
+              <a class="com-am" href="https://fazqvende.com.br/escola" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.500 12 5l10 4.500-10 4.500zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9.500V15"/></svg><span>Escola FazQVende</span></a>
+            </div>
             <div class="com-videos" id="comVideos">
               <a href="https://www.youtube.com/watch?v=byCtL8LItag" target="_blank" rel="noopener"><span class="com-thumb"><i class="com-ytic"><svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></i></span><b>BLACK FRIDAY no WHATSAPP: o que mandar pro seu cliente nas próximas 3 SEMANAS</b></a>
               <a href="https://www.youtube.com/watch?v=-NLs08Nw_cg" target="_blank" rel="noopener"><span class="com-thumb"><i class="com-ytic"><svg viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></i></span><b>Seu SITE pode estar BLOQUEADO no CHATGPT e você nem sabe (teste em 1 minuto)</b></a>
@@ -1816,6 +1832,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="https://performance.prismeapp.com.br/">Tráfego Pago</a>
       <a href="https://mentoria.prismeapp.com.br/">Consultoria com Nattan Lima</a>
       <a href="https://www.prismesales.com.br/blog">Blog</a>
+      <a class="rp-fz" href="https://fazqvende.com.br/"><img loading="lazy" decoding="async" src="assets/img/sino-fazqvende.webp" alt="" width="24" height="24">FazQVende Notícias</a>
+      <a class="rp-fz" href="https://fazqvende.com.br/escola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.500 12 5l10 4.500-10 4.500zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9.500V15"/></svg>Escola FazQVende</a>
     </nav>
     <div class="rp-base">
       <p>&copy; 2026 Prisme Sales. Todos os direitos reservados.</p>
@@ -1931,7 +1949,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
 })();
 </script>
-<script src="assets/site.js?v=4694f702" defer></script>
+<script src="assets/site.js?v=5f605c6a" defer></script>
 <!-- Tag Klicou: atribuição de origem e leads (workspace FAZQVENDE) -->
 <script async src="https://go.klicou.com.br/tag.js?k=kt_e527dcc9a4672020"></script>
 </body>

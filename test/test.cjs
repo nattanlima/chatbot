@@ -313,6 +313,18 @@ function ateContato(quem) {
     check('sem JavaScript: planos e preços no HTML', ['599,90', '799,90', '999,90'].every(p => cru.body.textContent.includes(p)));
   }
 
+  console.log('\n[16] Portal e Escola FazQVende');
+  {
+    const cartao = Array.from(doc.querySelectorAll('.com-yt .com-am')), rod = Array.from(doc.querySelectorAll('.rp-eco a.rp-fz'));
+    const destinos = l => l.map(a => a.getAttribute('href')).join(' ');
+    check('cartão do Faz que Vende tem os dois botões amarelos', cartao.length === 2 && destinos(cartao) === 'https://fazqvende.com.br/ https://fazqvende.com.br/escola');
+    check('rodapé tem os dois botões amarelos', rod.length === 2 && destinos(rod) === 'https://fazqvende.com.br/ https://fazqvende.com.br/escola');
+    check('nomes como o portal escreve', cartao[0].textContent.trim() === 'FazQVende Notícias' && cartao[1].textContent.trim() === 'Escola FazQVende');
+    check('botão do portal leva o sino da marca', !!cartao[0].querySelector('img[src^="assets/img/sino-fazqvende.webp"]') && fs.existsSync(path.join(RAIZ, 'assets/img/sino-fazqvende.webp')));
+    check('amarelo da marca FazQVende (#fccb02) nos dois lugares', /\.com-am\{[^}]*background:#fccb02/.test(html) && /\.rp-eco a\.rp-fz\{[^}]*background:#fccb02/.test(html));
+    check('botões do cartão abrem em outra aba', cartao.every(a => a.target === '_blank' && /noopener/.test(a.rel)));
+  }
+
   console.log('\n========================================');
   console.log(`PÁGINA/FLUXO: ${pass} passou, ${fail} falhou`);
   console.log('========================================');

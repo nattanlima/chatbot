@@ -24,6 +24,11 @@
 .rp-eco{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(32px,5svh,52px);padding:18px;border-radius:20px;background:var(--hx-mist)}
 .rp-eco span{flex-basis:100%;font-weight:600;color:var(--hx-ink)}
 .rp-eco a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--hx-ink);box-shadow:inset 0 0 0 1px rgba(21,23,22,.08)}
+/* portal e escola do Faz que Vende: amarelo e sino da marca deles */
+.rp-eco a.rp-fz{gap:8px;padding-left:12px;background:#fccb02;box-shadow:none;font-weight:700;color:#0e0e0e;transition:box-shadow .2s,transform .2s}
+.rp-eco a.rp-fz:hover{color:#0e0e0e;box-shadow:0 8px 18px rgba(252,203,2,.5);transform:translateY(-1px)}
+.rp-eco a.rp-fz img,.rp-eco a.rp-fz svg{flex:none;display:block;width:24px;height:24px}
+.rp-eco a.rp-fz svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rp-base{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:13.5px}
 .rp-base p{margin:0}
 .rp-cor{display:inline-block;width:14px;height:14px;vertical-align:-2px;color:var(--hx-green)}

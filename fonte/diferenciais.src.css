@@ -312,6 +312,13 @@
 .com-insc:hover{background:#2a2d2b}
 .com-ytic{flex:none;display:inline-grid;width:21px;height:15px;border-radius:4px;background:linear-gradient(#fff,#fff) center/52% 56% no-repeat}
 .com-ytic svg{display:block;width:100%;height:100%;fill:#f03}
+/* portal de notícias e escola do Faz que Vende: amarelo e sino da marca deles (#fccb02) */
+.com-fz{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 9px 9px}
+.com-am{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 10px;border-radius:12px;background:#fccb02;color:#0e0e0e;font-size:13.5px;font-weight:700;line-height:1.15;text-decoration:none;text-align:left;transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.com-am:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(252,203,2,.5)}
+.com-am:active{transform:scale(.98)}
+.com-am img,.com-am svg{flex:none;display:block;width:26px;height:26px}
+.com-am svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .com-videos{flex:none;display:grid;gap:4px;padding:0 9px 10px}
 .com-videos a{display:flex;align-items:center;gap:10px;padding:5px;border-radius:12px;text-decoration:none;color:inherit;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1),background-color .25s}
 .com-videos a.on{opacity:1;transform:none}
